@@ -42,6 +42,7 @@
         rel="stylesheet"
     >
 
+    <link rel="icon" type="image/png" href="img/tienda-icono.png">
     <link rel="stylesheet" href="css/index.css">
 
     <script type="application/ld+json">
@@ -72,7 +73,7 @@
     <header class="site-header" id="inicio">
         <a class="brand" href="#inicio" aria-label="SublimArts, inicio">
             <span class="brand-mark">
-                <i class="fa-solid fa-camera"></i>
+                <img src="img/anime-gamer/logo.png" alt="Icono de SublimArts">
             </span>
 
             <span>
@@ -141,8 +142,6 @@
 
         <!-- =====================================================
              HERO
-             IMPORTANTE:
-             Reemplaza únicamente el src por tu imagen.
              ===================================================== -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-image">
@@ -204,160 +203,139 @@
         </section>
 
         <!-- =====================================================
-             SERVICIOS / MOMENTOS QUE CUENTAN UNA HISTORIA
-             Las imágenes se pueden cambiar directamente desde HTML.
+             SERVICIOS CONECTADOS
              ===================================================== -->
         <section
-            class="portfolio section"
+            class="connected-services section"
             id="portafolio"
-            aria-labelledby="portfolio-title"
+            aria-labelledby="services-title"
         >
             <div class="section-heading">
-                <p class="eyebrow">MOMENTOS QUE CUENTAN UNA HISTORIA</p>
+                <p class="eyebrow">SERVICIOS CONECTADOS</p>
 
-                <h2 id="portfolio-title">
-                    Una fotografía puede convertirse en mucho más.
+                <h2 id="services-title">
+                    Una historia, muchas formas de conservarla.
                 </h2>
 
                 <p>
-                    Elige cómo quieres conservar tus recuerdos: desde una
-                    fotografía impresa hasta un álbum o un cuadro hecho para
-                    permanecer en tu hogar.
+                    La fotografía es solo el comienzo. Puedes traer tus
+                    propias imágenes y elegir cómo quieres convertirlas
+                    en recuerdos físicos.
                 </p>
             </div>
 
-            <div class="filters" role="tablist" aria-label="Filtrar servicios">
-                <button class="active" data-filter="todo" role="tab">
-                    Todo
-                </button>
+            <div class="service-grid">
 
-                <button data-filter="licenciaturas" role="tab">
-                    Licenciaturas
-                </button>
+                <article class="service-featured">
+                    <div class="service-image">
+                        <img
+                            src="img/anime-gamer/licenciatura2.png"
+                            alt="Fotografía de licenciatura"
+                            loading="lazy"
+                        >
+                    </div>
 
-                <button data-filter="impresiones" role="tab">
-                    Impresión de fotos
-                </button>
+                    <div class="service-copy">
+                        <h3>Fotografía de licenciaturas</h3>
 
-                <button data-filter="albumes" role="tab">
-                    Álbumes
-                </button>
+                        <p>
+                            Servicio fotográfico enfocado exclusivamente en
+                            licenciaturas y recuerdos de cierre de etapa.
+                        </p>
 
-                <button data-filter="tradicionales" role="tab">
-                    Cuadros tradicionales
-                </button>
+                        <a
+                            class="text-link wa-link"
+                            href="#contacto"
+                            data-message="Hola SublimArts, quiero cotizar fotografía para una licenciatura."
+                        >
+                            Cotizar licenciatura
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
 
-                <button data-filter="aluminio" role="tab">
-                    Aluminio HD
-                </button>
-            </div>
+                <article>
+                    <div class="service-image">
+                        <img
+                            src="https://i.pinimg.com/1200x/67/3d/05/673d0579069f156227f35afa17acebfa.jpg"
+                            alt="Impresión de fotografías"
+                            loading="lazy"
+                        >
+                    </div>
 
-            <div class="masonry">
+                    <div class="service-copy">
+                        <h3>Impresión de fotografías</h3>
 
-                <button
-                    class="portfolio-item tall"
-                    type="button"
-                    data-category="licenciaturas"
-                    data-title="Fotografía para licenciaturas"
-                    data-service="licenciaturas"
-                    data-description="Servicio de fotografía para licenciaturas de cursos, pensado para capturar el momento y obtener las fotografías necesarias para crear un recuerdo completo de esta etapa."
-                    data-image="img/anime-gamer/licenciatura.png"
-                >
-                    <img
-                        src="img/anime-gamer/licenciaturafrente.png"
-                        alt="Cuadro de licenciatura personalizado"
-                    >
+                        <p>
+                            Tú tomas las fotografías y nosotros las llevamos
+                            a papel para conservarlas, regalarlas o utilizarlas
+                            en un álbum.
+                        </p>
 
-                    <span>
-                        <small>Licenciaturas</small>
-                        Fotografía para licenciaturas
-                    </span>
-                </button>
+                        <a
+                            class="text-link wa-link"
+                            href="#contacto"
+                            data-message="Hola SublimArts, quiero cotizar impresión de fotografías."
+                        >
+                            Cotizar impresiones
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
 
-                <button
-                    class="portfolio-item square"
-                    type="button"
-                    data-category="impresiones"
-                    data-title="Impresión de fotografías"
-                    data-service="impresiones"
-                    data-description="Impresión de fotografías en papel fotográfico de máxima calidad, con formatos de hasta A4."
-                    data-image="https://i.pinimg.com/736x/38/ef/c4/38efc41f52b2eddfd9a9763ca0e6d218.jpg"
-                >
-                    <img
-                        src="https://i.pinimg.com/736x/38/ef/c4/38efc41f52b2eddfd9a9763ca0e6d218.jpg"
-                        alt="Fotografías impresas"
-                        loading="lazy"
-                    >
+                <article>
+                    <div class="service-image">
+                        <img
+                            src="https://i.pinimg.com/1200x/dc/6f/56/dc6f5601b7a7a9445f8693a38a40dc5d.jpg"
+                            alt="Álbum personalizado de fotografías"
+                            loading="lazy"
+                        >
+                    </div>
 
-                    <span>
-                        <small>Impresión</small>
-                        Tus fotos, en papel
-                    </span>
-                </button>
+                    <div class="service-copy">
+                        <h3>Álbumes personalizados</h3>
 
-                <button
-                    class="portfolio-item wide"
-                    type="button"
-                    data-category="aluminio"
-                    data-title="Cuadros sublimados en aluminio"
-                    data-service="aluminio"
-                    data-description="Cuadros sublimados en aluminio A4, A3 y hasta 30 × 40 cm, con estilos seccionados, hexagonales, múltiples placas y composiciones personalizadas."
-                    data-image="img/anime-gamer/seccionado.png"
-                >
-                    <img
-                        src="img/anime-gamer/seccionado.png"
-                        alt="Cuadro personalizado en aluminio HD"
-                        loading="lazy"
-                    >
+                        <p>
+                            Imprime tus mejores fotografías y conviértelas
+                            en un álbum diseñado para contar una historia
+                            completa.
+                        </p>
 
-                    <span>
-                        <small>SublimArts</small>
-                        Cuadros sublimados en aluminio
-                    </span>
-                </button>
+                        <a
+                            class="text-link wa-link"
+                            href="#contacto"
+                            data-message="Hola SublimArts, quiero cotizar un álbum personalizado."
+                        >
+                            Cotizar álbum
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
 
+                <article>
+                    <div class="service-image">
+                        <img
+                            src="img/anime-gamer/seccionado.png"
+                            alt="Cuadro personalizado en aluminio HD"
+                            loading="lazy"
+                        >
+                    </div>
 
+                    <div class="service-copy">
+                        <h3>Cuadros sublimados</h3>
 
-                <button
-                    class="portfolio-item wide"
-                    type="button"
-                    data-category="albumes"
-                    data-title="Álbumes para momentos especiales"
-                    data-service="albumes"
-                    data-description="Álbumes personalizados para bautizos, matrimonios, vacaciones, celebraciones, aniversarios y otros momentos importantes."
-                    data-image="https://i.pinimg.com/1200x/4a/34/ed/4a34edf685cb08c5f17d92093b11d03f.jpg"
-                >
-                    <img
-                        src="https://i.pinimg.com/1200x/4a/34/ed/4a34edf685cb08c5f17d92093b11d03f.jpg"
-                        alt="Colección de fotografías impresas"
-                        loading="lazy"
-                    >
+                        <p>
+                            Diseños y fotografías personalizados impresos
+                            en aluminio HD mediante sublimación.
+                        </p>
 
-                    <span>
-                        <small>Historias</small>
-                        Álbumes para momentos especiales
-                    </span>
-                </button>
+                        <a class="text-link" href="sublimacion.html">
+                            Ver cuadros
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
 
-                <button
-                    class="portfolio-item square"
-                    type="button"
-                    data-category="licenciaturas"
-                    data-title="Cuadro de licenciatura Premium"
-                    data-service="licenciaturas"
-                    data-description="Cuadro Premium para licenciaturas con fotografía sublimada sobre aluminio de 0,45 mm y marco de aluminio, disponible hasta 30 × 40 cm."
-                    data-image="https://scontent.fscl37-1.fna.fbcdn.net/v/t39.30808-6/783162602_122128930581207747_5938647655028563705_n.jpg?stp=dst-jpg_tt6&cstp=mx1535x1024&ctp=s1535x1024&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEuvSJxrIm2FXVY56QoTJKksfWflrzrWvOx9Z-WvOta861y6Yf2HGwLKWWhH_IM1fE9loMPHQNG3KliWeQVA6rD&_nc_ohc=9sJZlda8rFgQ7kNvwE5ZLR6&_nc_oc=AdrCono9bFa_RtLRZrh-BiO8IOr-F_Tb2za41BO0EifE_4r5O4QC7eIyGBBJiTDXm1I&_nc_zt=23&_nc_ht=scontent.fscl37-1.fna&_nc_gid=cNM_F_lwh3fR9Akyayww8w&_nc_ss=7b2a8&oh=00_AQHgJRLtdyypoFKVsX4V_ZUMGoe0NKsJXtVnsITi6lAfbQ&oe=6A8F0E19"
-                >
-                    <img
-                        src="https://scontent.fscl37-1.fna.fbcdn.net/v/t39.30808-6/783162602_122128930581207747_5938647655028563705_n.jpg?stp=dst-jpg_tt6&cstp=mx1535x1024&ctp=s1535x1024&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEuvSJxrIm2FXVY56QoTJKksfWflrzrWvOx9Z-WvOta861y6Yf2HGwLKWWhH_IM1fE9loMPHQNG3KliWeQVA6rD&_nc_ohc=9sJZlda8rFgQ7kNvwE5ZLR6&_nc_oc=AdrCono9bFa_RtLRZrh-BiO8IOr-F_Tb2za41BO0EifE_4r5O4QC7eIyGBBJiTDXm1I&_nc_zt=23&_nc_ht=scontent.fscl37-1.fna&_nc_gid=cNM_F_lwh3fR9Akyayww8w&_nc_ss=7b2a8&oh=00_AQHgJRLtdyypoFKVsX4V_ZUMGoe0NKsJXtVnsITi6lAfbQ&oe=6A8F0E19"
-                        alt="Cuadro Premium de licenciatura en aluminio"
-                        loading="lazy"
-                    >
-                    <span>
-                        <small>Premium</small>
-                        Cuadro de licenciatura Premium
-                    </span>
-                </button>
             </div>
         </section>
 
@@ -441,7 +419,6 @@
 
         <!-- =====================================================
              CALIDAD QUE PERDURA
-             Una imagen para cada alternativa.
              ===================================================== -->
         <section
             class="comparison section"
@@ -520,6 +497,7 @@
                         </li>
                     </ul>
                 </article>
+
             </div>
         </section>
 
@@ -616,6 +594,7 @@
                         </a>
                     </div>
                 </article>
+
             </div>
         </section>
 
@@ -636,6 +615,7 @@
             </div>
 
             <div class="category-grid">
+
                 <a href="animeGamer.html">
                     <img
                         src="https://i.pinimg.com/736x/72/be/46/72be46212cdc7c7dbe0f24beaa709c4e.jpg"
@@ -690,8 +670,11 @@
                     <span>Deportes</span>
                 </a>
 
-                <a class="your-photo wa-link" href="#contacto"
-                   data-message="Hola SublimArts, quiero enviar mi propia imagen para convertirla en un cuadro personalizado.">
+                <a
+                    class="your-photo wa-link"
+                    href="#contacto"
+                    data-message="Hola SublimArts, quiero enviar mi propia imagen para convertirla en un cuadro personalizado."
+                >
                     <span>
                         <small>PERSONALIZADO</small>
                         Tu foto, tu cuadro
@@ -706,87 +689,7 @@
                         <i class="fa-solid fa-arrow-right"></i>
                     </span>
                 </a>
-            </div>
-        </section>
 
-        <!-- =====================================================
-             SERVICIOS CONECTADOS
-             ===================================================== -->
-        <section
-            class="connected-services section"
-            id="fotografia"
-            aria-labelledby="services-title"
-        >
-            <div class="section-heading">
-                <p class="eyebrow">SERVICIOS CONECTADOS</p>
-
-                <h2 id="services-title">
-                    Una historia, muchas formas de conservarla.
-                </h2>
-
-                <p>
-                    La fotografía es solo el comienzo. Puedes traer tus
-                    propias imágenes y elegir cómo quieres convertirlas
-                    en recuerdos físicos.
-                </p>
-            </div>
-
-            <div class="service-grid">
-
-                <article class="service-featured">
-                    <div class="service-image">
-                        <img
-                            src="img/anime-gamer/licenciatura2.png"
-                            alt="Fotografía de licenciatura"
-                            loading="lazy"
-                        >
-                    </div>
-                    <div class="service-copy">
-                        <h3>Fotografía de licenciaturas</h3>
-                        <p>Servicio fotográfico enfocado exclusivamente en licenciaturas y recuerdos de cierre de etapa.</p>
-                        <a class="text-link wa-link" href="#contacto" data-message="Hola SublimArts, quiero cotizar fotografía para una licenciatura.">
-                            Cotizar licenciatura <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article>
-                    <div class="service-image">
-                        <img src="https://i.pinimg.com/1200x/67/3d/05/673d0579069f156227f35afa17acebfa.jpg" alt="Impresión de fotografías" loading="lazy">
-                    </div>
-                    <div class="service-copy">
-                        <h3>Impresión de fotografías</h3>
-                        <p>Tú tomas las fotografías y nosotros las llevamos a papel para conservarlas, regalarlas o utilizarlas en un álbum.</p>
-                        <a class="text-link wa-link" href="#contacto" data-message="Hola SublimArts, quiero cotizar impresión de fotografías.">
-                            Cotizar impresiones <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article>
-                    <div class="service-image">
-                        <img src="https://i.pinimg.com/1200x/dc/6f/56/dc6f5601b7a7a9445f8693a38a40dc5d.jpg" alt="Álbum personalizado de fotografías" loading="lazy">
-                    </div>
-                    <div class="service-copy">
-                        <h3>Álbumes personalizados</h3>
-                        <p>Imprime tus mejores fotografías y conviértelas en un álbum diseñado para contar una historia completa.</p>
-                        <a class="text-link wa-link" href="#contacto" data-message="Hola SublimArts, quiero cotizar un álbum personalizado.">
-                            Cotizar álbum <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-
-                <article>
-                    <div class="service-image">
-                        <img src="img/anime-gamer/seccionado.png" alt="Cuadro personalizado en aluminio HD" loading="lazy">
-                    </div>
-                    <div class="service-copy">
-                        <h3>Cuadros sublimados</h3>
-                        <p>Diseños y fotografías personalizados impresos en aluminio HD mediante sublimación.</p>
-                        <a class="text-link" href="sublimacion.html">Ver cuadros <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </article>
             </div>
         </section>
 
@@ -830,7 +733,7 @@
         </section>
 
         <!-- =====================================================
-             FAQ
+             PREGUNTAS FRECUENTES
              ===================================================== -->
         <section class="faq section" id="faq" aria-labelledby="faq-title">
             <div class="section-heading">
@@ -842,6 +745,7 @@
             </div>
 
             <div class="faq-list">
+
                 <details>
                     <summary>
                         ¿Qué servicios de fotografía realizan?
@@ -906,40 +810,164 @@
                         por la preparación del archivo antes de imprimirlo.
                     </p>
                 </details>
+
             </div>
         </section>
 
         <!-- =====================================================
              BANNER PROMOCIONAL + COTIZACIÓN
              ===================================================== -->
-        <section class="contact section promo-contact" id="contacto" aria-labelledby="promo-title">
+        <section
+            class="contact section promo-contact"
+            id="contacto"
+            aria-labelledby="promo-title"
+        >
             <div class="promo-banner">
-                <div class="promo-gallery" aria-label="Galería promocional de cuadros personalizados">
-                    <figure><img src="https://i.pinimg.com/736x/f0/12/6d/f0126dbea3ea58caad83a3d3e4fbca1e.jpg" alt="Cuadro personalizado de aluminio HD"></figure>
-                    <figure><img src="https://i.pinimg.com/736x/17/1b/94/171b94daab7ee4c18ed6a69abc019e77.jpg"></figure>
-                    <figure><img src="https://i.pinimg.com/736x/05/ba/7f/05ba7f3a1ba76add523721446434786c.jpg" alt="Composición de cuadros seccionados"></figure>
-                    <figure><img src="https://i.pinimg.com/736x/a4/3e/c2/a43ec2470348729a9bfbdfc85e9ab108.jpg"></figure>
-                    <figure><img src="https://i.pinimg.com/1200x/e2/f2/3e/e2f23e0b2e64bc33822c9afb44e6ad9b.jpg" alt="Cuadro Premium de licenciatura"></figure>
+
+                <div
+                    class="promo-gallery"
+                    aria-label="Galería promocional de cuadros personalizados"
+                >
+                    <figure>
+                        <img
+                            src="https://i.pinimg.com/736x/f0/12/6d/f0126dbea3ea58caad83a3d3e4fbca1e.jpg"
+                            alt="Cuadro personalizado de aluminio HD"
+                        >
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="https://i.pinimg.com/736x/17/1b/94/171b94daab7ee4c18ed6a69abc019e77.jpg"
+                            alt="Cuadro personalizado SublimArts"
+                            loading="lazy"
+                        >
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="https://i.pinimg.com/736x/05/ba/7f/05ba7f3a1ba76add523721446434786c.jpg"
+                            alt="Composición de cuadros seccionados"
+                        >
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="https://i.pinimg.com/736x/a4/3e/c2/a43ec2470348729a9bfbdfc85e9ab108.jpg"
+                            alt="Diseño decorativo en aluminio"
+                            loading="lazy"
+                        >
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="https://i.pinimg.com/1200x/e2/f2/3e/e2f23e0b2e64bc33822c9afb44e6ad9b.jpg"
+                            alt="Cuadro Premium de licenciatura"
+                        >
+                    </figure>
                 </div>
+
                 <div class="promo-copy">
-                    <p class="eyebrow">SUBLIMARTS · CUADROS PERSONALIZADOS</p>
-                    <h2 id="promo-title">Convierte tus recuerdos en piezas únicas.</h2>
-                    <p>Cuadros seccionados, hexagonales, múltiples placas y composiciones personalizadas para darle otra forma a tus fotografías.</p>
-                    <a class="button primary" href="#quote-form">Solicitar cotización</a>
+                    <p class="eyebrow">
+                        SUBLIMARTS · CUADROS PERSONALIZADOS
+                    </p>
+
+                    <h2 id="promo-title">
+                        Convierte tus recuerdos en piezas únicas.
+                    </h2>
+
+                    <p>
+                        Cuadros seccionados, hexagonales, múltiples placas
+                        y composiciones personalizadas para darle otra
+                        forma a tus fotografías.
+                    </p>
+
+                    <a class="button primary" href="#quote-form">
+                        Solicitar cotización
+                    </a>
                 </div>
+
             </div>
 
             <form id="quote-form" class="promo-quote-form" novalidate>
-                <label>Nombre<input autocomplete="name" minlength="2" name="name" required></label>
-                <label>Correo electrónico<input autocomplete="email" name="email" required type="email"></label>
-                <label>Servicio de interés<select name="service"><option value="fotografía para una licenciatura">Fotografía para una licenciatura</option><option value="impresión de fotografías">Impresión de fotografías</option><option value="un álbum personalizado">Un álbum personalizado</option><option value="un cuadro tradicional">Un cuadro tradicional</option><option value="un cuadro de aluminio HD">Un cuadro de aluminio HD</option><option value="otro servicio SublimArts">Otro servicio SublimArts</option></select></label>
-                <label>Fecha aproximada<input name="date" type="date"></label>
-                <label class="full">Mensaje<textarea name="message" rows="4"></textarea></label>
-                <label class="full file-field">Fotografía (opcional)<input name="attachment" type="file" accept="image/*"></label>
-                <button class="button primary" type="submit">Solicitar cotización</button>
-                <p class="form-notice" id="form-notice" role="status" aria-live="polite"></p>
+
+                <label>
+                    Nombre
+                    <input
+                        autocomplete="name"
+                        minlength="2"
+                        name="name"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Correo electrónico
+                    <input
+                        autocomplete="email"
+                        name="email"
+                        required
+                        type="email"
+                    >
+                </label>
+
+                <label>
+                    Servicio de interés
+                    <select name="service">
+                        <option value="fotografía para una licenciatura">
+                            Fotografía para una licenciatura
+                        </option>
+                        <option value="impresión de fotografías">
+                            Impresión de fotografías
+                        </option>
+                        <option value="un álbum personalizado">
+                            Un álbum personalizado
+                        </option>
+                        <option value="un cuadro tradicional">
+                            Un cuadro tradicional
+                        </option>
+                        <option value="un cuadro de aluminio HD">
+                            Un cuadro de aluminio HD
+                        </option>
+                        <option value="otro servicio SublimArts">
+                            Otro servicio SublimArts
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Fecha aproximada
+                    <input name="date" type="date">
+                </label>
+
+                <label class="full">
+                    Mensaje
+                    <textarea name="message" rows="4"></textarea>
+                </label>
+
+                <label class="full file-field">
+                    Fotografía (opcional)
+                    <input
+                        name="attachment"
+                        type="file"
+                        accept="image/*"
+                    >
+                </label>
+
+                <button class="button primary" type="submit">
+                    Solicitar cotización
+                </button>
+
+                <p
+                    class="form-notice"
+                    id="form-notice"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
             </form>
         </section>
+
+    </main>
 
     <!-- =========================================================
          MODAL DE PORTAFOLIO
@@ -981,22 +1009,64 @@
          FOOTER
          ========================================================= -->
     <footer class="footer-principal" id="footer">
+
         <div class="contenedor-footer">
+
             <div class="columna-footer footer-brand">
                 <div class="titulo-footer">SublimArts</div>
-                <p class="texto-footer">Fotografía, impresiones, álbumes y cuadros personalizados para convertir tus recuerdos en piezas que perduren.</p>
-                <a class="footer-whatsapp wa-link" href="https://wa.me/56982045756" target="_blank" rel="noopener noreferrer" data-message="Hola SublimArts, quiero cotizar un servicio.">
+
+                <p class="texto-footer">
+                    Fotografía, impresiones, álbumes y cuadros personalizados
+                    para convertir tus recuerdos en piezas que perduren.
+                </p>
+
+                <a
+                    class="footer-whatsapp wa-link"
+                    href="https://wa.me/56982045756"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-message="Hola SublimArts, quiero cotizar un servicio."
+                >
                     <i class="fa-brands fa-whatsapp"></i>
                     Cotizar por WhatsApp
                 </a>
+
                 <div class="redes-sociales" aria-label="Redes sociales">
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="enlace-red-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://web.facebook.com/profile.php?id=61586232426895" target="_blank" rel="noopener noreferrer" class="enlace-red-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="enlace-red-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a
+                        href="https://www.instagram.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="enlace-red-social"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a
+                        href="https://web.facebook.com/profile.php?id=61586232426895"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="enlace-red-social"
+                        aria-label="Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="enlace-red-social"
+                        aria-label="TikTok"
+                    >
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
                 </div>
             </div>
+
             <div class="columna-footer">
                 <h3 class="titulo-columna">Enlaces rápidos</h3>
+
                 <ul class="lista-enlaces">
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="#portafolio">Servicios</a></li>
@@ -1005,8 +1075,10 @@
                     <li><a href="#contacto">Cotizar</a></li>
                 </ul>
             </div>
+
             <div class="columna-footer">
                 <h3 class="titulo-columna">Servicios</h3>
+
                 <ul class="lista-enlaces">
                     <li><a href="#portafolio">Fotografía de licenciaturas</a></li>
                     <li><a href="#portafolio">Impresión de fotografías</a></li>
@@ -1014,23 +1086,62 @@
                     <li><a href="#productos">Cuadros sublimados</a></li>
                 </ul>
             </div>
+
             <div class="columna-footer">
                 <h3 class="titulo-columna">Contacto</h3>
+
                 <div class="info-contacto">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Talca%2C%20Chile" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i><span>Talca, Chile</span></a>
-                    <a href="mailto:contacto@sublimarts.com"><i class="fas fa-envelope"></i><span>contacto@sublimarts.com</span></a>
-                    <a href="https://wa.me/56982045756" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span>+56 9 8204 5756</span></a>
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=Talca%2C%20Chile"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Talca, Chile</span>
+                    </a>
+
+                    <a href="mailto:contacto@sublimarts.com">
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@sublimarts.com</span>
+                    </a>
+
+                    <a
+                        href="https://wa.me/56982045756"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fab fa-whatsapp"></i>
+                        <span>+56 9 8204 5756</span>
+                    </a>
                 </div>
             </div>
+
         </div>
+
         <div class="pie-footer">
-            <p>&copy; <span id="year">2026</span> SublimArts · Fotografía, impresión y cuadros personalizados.</p>
+            <p>
+                &copy;
+                <span id="year">2026</span>
+                SublimArts · Fotografía, impresión y cuadros personalizados.
+            </p>
         </div>
+
     </footer>
 
-    <a class="floating-whatsapp wa-link" href="https://wa.me/56982045756" target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" data-message="Hola SublimArts, quiero cotizar un servicio.">
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a
+        class="floating-whatsapp wa-link"
+        href="https://wa.me/56982045756"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Cotizar por WhatsApp"
+        data-message="Hola SublimArts, quiero cotizar un servicio."
+    >
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <!-- JAVASCRIPT -->
     <script defer src="js/index.js"></script>
+
 </body>
 </html>
