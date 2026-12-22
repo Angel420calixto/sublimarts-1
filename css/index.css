@@ -3135,3 +3135,210 @@ textarea:focus-visible {
         gap: 18px !important;
     }
 }
+
+
+/* ============================================================
+   SUBLIMARTS — VIDEOS EXPLICATIVOS DE ALUMINIO
+   ============================================================ */
+
+.seccion-que-es .contenedor-seccion {
+    width: 100%;
+}
+
+.seccion-que-es .info-contenido {
+    max-width: 850px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.seccion-que-es .info-contenido h2 {
+    margin: 0 0 18px;
+    font-size: clamp(38px, 4.5vw, 58px);
+    line-height: 1;
+}
+
+.seccion-que-es .info-contenido > p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.seccion-que-es .info-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 25px;
+    padding: 0;
+    margin: 24px 0 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.seccion-que-es .info-lista li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.seccion-que-es .info-lista i {
+    color: var(--sand);
+}
+
+.videos-aluminio {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.videos-aluminio-encabezado {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.videos-aluminio-encabezado h3 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 3.5vw, 43px);
+}
+
+.videos-aluminio-encabezado p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.videos-aluminio-pista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.video-aluminio-card {
+    min-width: 0;
+    padding: 12px;
+    overflow: hidden;
+    background: #111214;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.video-aluminio-card:hover {
+    border-color: var(--sand);
+    transform: translateY(-3px);
+}
+
+.video-aluminio-marco {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #080808;
+}
+
+.video-aluminio-marco iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-aluminio-card h4 {
+    margin: 16px 0 6px;
+    color: var(--cream);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.video-aluminio-card p {
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.videos-aluminio-ayuda {
+    display: none;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .videos-aluminio-pista {
+        gap: 12px;
+    }
+
+    .video-aluminio-card {
+        padding: 8px;
+    }
+
+    .video-aluminio-card h4 {
+        font-size: 20px;
+    }
+}
+
+/* CELULARES: TRES VIDEOS EN UNA FILA DESPLAZABLE */
+@media (max-width: 760px) {
+    .seccion-que-es {
+        overflow: hidden;
+    }
+
+    .seccion-que-es .contenedor-seccion {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .seccion-que-es .info-contenido {
+        margin-bottom: 32px;
+        text-align: left;
+    }
+
+    .seccion-que-es .info-lista {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .videos-aluminio-pista {
+        display: flex;
+        gap: 13px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 5px 2px 18px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--sand) #292929;
+    }
+
+    .video-aluminio-card {
+        flex: 0 0 86%;
+        max-width: 390px;
+        scroll-snap-align: start;
+    }
+
+    .video-aluminio-marco {
+        aspect-ratio: 16 / 9;
+    }
+
+    .video-aluminio-card h4 {
+        font-size: 23px;
+    }
+
+    .videos-aluminio-ayuda {
+        display: block;
+        margin: 8px 0 0;
+        color: var(--sand);
+        font-size: 10px;
+        text-align: center;
+    }
+}
+
+/* TELÉFONOS ESTRECHOS */
+@media (max-width: 380px) {
+    .video-aluminio-card {
+        flex-basis: 90%;
+    }
+}

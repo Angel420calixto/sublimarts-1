@@ -42,9 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         window.scrollTo({
             top: Math.max(0, top),
-            behavior: reduceMotion
-                ? "auto"
-                : "smooth"
+            behavior: reduceMotion ? "auto" : "smooth"
         });
     };
 
@@ -52,78 +50,38 @@ document.addEventListener("DOMContentLoaded", () => {
        NAVEGACIÓN DESKTOP + MOBILE
        ========================================================= */
 
-    const menuButton =
-        $("#botonMenuMobile");
-
-    const menu =
-        $("#menuPrincipal");
-
-    const overlay =
-        $("#menuOverlay");
-
-    const categoryButton =
-        $(".enlace-menu-desplegable");
-
-    const categoryMenu =
-        $("#submenuCategorias");
+    const menuButton = $("#botonMenuMobile");
+    const menu = $("#menuPrincipal");
+    const overlay = $("#menuOverlay");
+    const categoryButton = $(".enlace-menu-desplegable");
+    const categoryMenu = $("#submenuCategorias");
 
     /* =========================================================
        SUBMENÚ CATEGORÍAS
        ========================================================= */
 
     const closeCategoryMenu = () => {
+        if (!categoryButton || !categoryMenu) return;
 
-        if (
-            !categoryButton ||
-            !categoryMenu
-        ) {
-            return;
-        }
-
-        categoryButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        categoryMenu.classList.remove(
-            "abierto"
-        );
-
+        categoryButton.setAttribute("aria-expanded", "false");
+        categoryMenu.classList.remove("abierto");
         categoryMenu.hidden = true;
     };
 
     const openCategoryMenu = () => {
+        if (!categoryButton || !categoryMenu) return;
 
-        if (
-            !categoryButton ||
-            !categoryMenu
-        ) {
-            return;
-        }
-
-        categoryButton.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        categoryMenu.classList.add(
-            "abierto"
-        );
-
+        categoryButton.setAttribute("aria-expanded", "true");
+        categoryMenu.classList.add("abierto");
         categoryMenu.hidden = false;
     };
 
-    const toggleCategoryMenu = (
-        event
-    ) => {
-
+    const toggleCategoryMenu = (event) => {
         event?.preventDefault();
         event?.stopPropagation();
 
         const open =
-            categoryButton?.getAttribute(
-                "aria-expanded"
-            ) === "true";
+            categoryButton?.getAttribute("aria-expanded") === "true";
 
         if (open) {
             closeCategoryMenu();
@@ -137,203 +95,103 @@ document.addEventListener("DOMContentLoaded", () => {
        ========================================================= */
 
     const closeMobileMenu = () => {
+        if (!menuButton || !menu) return;
 
-        if (
-            !menuButton ||
-            !menu
-        ) {
-            return;
-        }
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menú");
 
-        menuButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        menuButton.setAttribute(
-            "aria-label",
-            "Abrir menú"
-        );
-
-        menu.classList.remove(
-            "activo"
-        );
-
-        overlay?.classList.remove(
-            "activo"
-        );
+        menu.classList.remove("activo");
+        overlay?.classList.remove("activo");
 
         unlockBody();
     };
 
     const openMobileMenu = () => {
+        if (!menuButton || !menu) return;
 
-        if (
-            !menuButton ||
-            !menu
-        ) {
-            return;
-        }
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Cerrar menú");
 
-        menuButton.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        menuButton.setAttribute(
-            "aria-label",
-            "Cerrar menú"
-        );
-
-        menu.classList.add(
-            "activo"
-        );
-
-        overlay?.classList.add(
-            "activo"
-        );
+        menu.classList.add("activo");
+        overlay?.classList.add("activo");
 
         lockBody();
     };
 
-    menuButton?.addEventListener(
-        "click",
-        () => {
+    menuButton?.addEventListener("click", () => {
+        const open =
+            menuButton.getAttribute("aria-expanded") === "true";
 
-            const open =
-                menuButton.getAttribute(
-                    "aria-expanded"
-                ) === "true";
-
-            if (open) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
-            }
-
+        if (open) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
         }
-    );
+    });
 
-    overlay?.addEventListener(
-        "click",
-        closeMobileMenu
-    );
-
-    categoryButton?.addEventListener(
-        "click",
-        toggleCategoryMenu
-    );
+    overlay?.addEventListener("click", closeMobileMenu);
+    categoryButton?.addEventListener("click", toggleCategoryMenu);
 
     /* =========================================================
        ENLACES DEL SUBMENÚ
        ========================================================= */
 
-    $$(".submenu a").forEach(
-        (link) => {
-
-            link.addEventListener(
-                "click",
-                () => {
-
-                    closeCategoryMenu();
-                    closeMobileMenu();
-
-                }
-            );
-
-        }
-    );
+    $$(".submenu a").forEach((link) => {
+        link.addEventListener("click", () => {
+            closeCategoryMenu();
+            closeMobileMenu();
+        });
+    });
 
     /* =========================================================
        ENLACES INTERNOS
        ========================================================= */
 
-    $$(".enlace-menu[href^='#']").forEach(
-        (link) => {
+    $$(".enlace-menu[href^='#']").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            const id = link.getAttribute("href");
 
-            link.addEventListener(
-                "click",
-                (event) => {
+            if (!id || id === "#") return;
 
-                    const id =
-                        link.getAttribute(
-                            "href"
-                        );
+            const target = $(id);
 
-                    if (
-                        !id ||
-                        id === "#"
-                    ) {
-                        return;
-                    }
+            if (!target) return;
 
-                    const target =
-                        $(id);
+            event.preventDefault();
 
-                    if (!target) {
-                        return;
-                    }
+            closeCategoryMenu();
+            closeMobileMenu();
 
-                    event.preventDefault();
+            smoothScrollTo(target);
 
-                    closeCategoryMenu();
-                    closeMobileMenu();
-
-                    smoothScrollTo(
-                        target
-                    );
-
-                    history.replaceState(
-                        null,
-                        "",
-                        id
-                    );
-                }
-            );
-
-        }
-    );
+            history.replaceState(null, "", id);
+        });
+    });
 
     /* =========================================================
        CERRAR CATEGORÍAS AL HACER CLICK FUERA
        ========================================================= */
 
-    document.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                categoryMenu &&
-                categoryButton &&
-                !event.target.closest(
-                    ".menu-con-desplegable"
-                )
-            ) {
-                closeCategoryMenu();
-            }
-
+    document.addEventListener("click", (event) => {
+        if (
+            categoryMenu &&
+            categoryButton &&
+            !event.target.closest(".menu-con-desplegable")
+        ) {
+            closeCategoryMenu();
         }
-    );
+    });
 
     /* =========================================================
        ESC
        ========================================================= */
 
-    document.addEventListener(
-        "keydown",
-        (event) => {
-
-            if (
-                event.key === "Escape"
-            ) {
-
-                closeCategoryMenu();
-                closeMobileMenu();
-
-            }
-
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeCategoryMenu();
+            closeMobileMenu();
         }
-    );
+    });
 
     /* =========================================================
        CAMBIO DESKTOP / MOBILE
@@ -342,609 +200,266 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener(
         "resize",
         () => {
-
-            if (
-                window.innerWidth > 900
-            ) {
+            if (window.innerWidth > 900) {
                 closeMobileMenu();
             }
-
         },
-        {
-            passive: true
-        }
+        { passive: true }
     );
 
     /* =========================================================
        HERO / PORTADA
        ========================================================= */
 
-    const heroSlides =
-        $$(".hero-slide");
+    const heroSlides = $$(".hero-slide");
+    const heroIndicators = $$(".hero-indicador");
 
-    const heroIndicators =
-        $$(".hero-indicador");
+    let heroIndex = heroSlides.findIndex((slide) =>
+        slide.classList.contains("activo")
+    );
 
-    let heroIndex =
-        heroSlides.findIndex(
-            (slide) =>
-                slide.classList.contains(
-                    "activo"
-                )
-        );
-
-    if (
-        heroIndex < 0
-    ) {
+    if (heroIndex < 0) {
         heroIndex = 0;
     }
 
-    const showHeroSlide =
-        (index) => {
+    const showHeroSlide = (index) => {
+        if (!heroSlides.length) return;
 
-            if (
-                !heroSlides.length
-            ) {
-                return;
-            }
+        heroIndex =
+            (index + heroSlides.length) % heroSlides.length;
 
-            heroIndex =
-                (
-                    index +
-                    heroSlides.length
-                ) %
-                heroSlides.length;
+        heroSlides.forEach((slide, i) => {
+            slide.classList.toggle("activo", i === heroIndex);
+        });
 
-            heroSlides.forEach(
-                (
-                    slide,
-                    i
-                ) => {
+        heroIndicators.forEach((indicator, i) => {
+            indicator.classList.toggle("activo", i === heroIndex);
 
-                    slide.classList.toggle(
-                        "activo",
-                        i === heroIndex
-                    );
-
-                }
+            indicator.setAttribute(
+                "aria-current",
+                i === heroIndex ? "true" : "false"
             );
+        });
+    };
 
-            heroIndicators.forEach(
-                (
-                    indicator,
-                    i
-                ) => {
+    heroIndicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => {
+            showHeroSlide(index);
+        });
+    });
 
-                    indicator.classList.toggle(
-                        "activo",
-                        i === heroIndex
-                    );
-
-                    indicator.setAttribute(
-                        "aria-current",
-                        i === heroIndex
-                            ? "true"
-                            : "false"
-                    );
-
-                }
-            );
-
-        };
-
-    heroIndicators.forEach(
-        (
-            indicator,
-            index
-        ) => {
-
-            indicator.addEventListener(
-                "click",
-                () => {
-
-                    showHeroSlide(
-                        index
-                    );
-
-                }
-            );
-
-        }
-    );
-
-    let heroTimer =
-        null;
+    let heroTimer = null;
 
     const startHero = () => {
+        if (reduceMotion || heroSlides.length < 2) return;
 
-        if (
-            reduceMotion ||
-            heroSlides.length < 2
-        ) {
-            return;
-        }
+        clearInterval(heroTimer);
 
-        clearInterval(
-            heroTimer
-        );
-
-        heroTimer =
-            setInterval(
-                () => {
-
-                    if (
-                        !document.hidden
-                    ) {
-
-                        showHeroSlide(
-                            heroIndex + 1
-                        );
-
-                    }
-
-                },
-                6000
-            );
+        heroTimer = setInterval(() => {
+            if (!document.hidden) {
+                showHeroSlide(heroIndex + 1);
+            }
+        }, 6000);
     };
 
     startHero();
 
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-
-            if (
-                document.hidden
-            ) {
-
-                clearInterval(
-                    heroTimer
-                );
-
-            } else {
-
-                startHero();
-
-            }
-
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            clearInterval(heroTimer);
+        } else {
+            startHero();
         }
-    );
+    });
 
     /* =========================================================
-       CARRUSEL "QUÉ ES"
+       VIDEOS DE IMPRESIÓN SOBRE ALUMINIO
+       Los iframe de YouTube funcionan directamente.
+       El desplazamiento táctil se controla mediante CSS.
        ========================================================= */
 
-    const infoCarousel =
-        $("#infoCarrusel");
+    const videosPista = $(".videos-aluminio-pista");
+    const videosCards = $$(".video-aluminio-card", videosPista);
 
-    const infoSlides =
-        $$(".info-slide", infoCarousel);
+    if (videosPista && videosCards.length) {
+        videosPista.setAttribute("tabindex", "0");
 
-    const infoDots =
-        $$(".info-indicador", infoCarousel);
-
-    const infoPrev =
-        $(
-            ".info-carrusel-flecha.anterior",
-            infoCarousel
+        videosPista.setAttribute(
+            "aria-label",
+            "Videos sobre impresión y sublimación en aluminio. Usa las flechas izquierda y derecha para desplazarte."
         );
 
-    const infoNext =
-        $(
-            ".info-carrusel-flecha.siguiente",
-            infoCarousel
-        );
-
-    let infoIndex =
-        infoSlides.findIndex(
-            (slide) =>
-                slide.classList.contains(
-                    "activo"
-                )
-        );
-
-    if (
-        infoIndex < 0
-    ) {
-        infoIndex = 0;
-    }
-
-    const showInfoSlide =
-        (index) => {
-
+        videosPista.addEventListener("keydown", (event) => {
             if (
-                !infoSlides.length
+                event.key !== "ArrowLeft" &&
+                event.key !== "ArrowRight"
             ) {
                 return;
             }
 
-            infoIndex =
-                (
-                    index +
-                    infoSlides.length
-                ) %
-                infoSlides.length;
-
-            infoSlides.forEach(
-                (
-                    slide,
-                    i
-                ) => {
-
-                    slide.classList.toggle(
-                        "activo",
-                        i === infoIndex
-                    );
-
-                }
-            );
-
-            infoDots.forEach(
-                (
-                    dot,
-                    i
-                ) => {
-
-                    dot.classList.toggle(
-                        "activo",
-                        i === infoIndex
-                    );
-
-                    dot.setAttribute(
-                        "aria-current",
-                        i === infoIndex
-                            ? "true"
-                            : "false"
-                    );
-
-                }
-            );
-
-        };
-
-    infoPrev?.addEventListener(
-        "click",
-        () => {
-
-            showInfoSlide(
-                infoIndex - 1
-            );
-
-        }
-    );
-
-    infoNext?.addEventListener(
-        "click",
-        () => {
-
-            showInfoSlide(
-                infoIndex + 1
-            );
-
-        }
-    );
-
-    infoDots.forEach(
-        (
-            dot,
-            index
-        ) => {
-
-            dot.addEventListener(
-                "click",
-                () => {
-
-                    showInfoSlide(
-                        index
-                    );
-
-                }
-            );
-
-        }
-    );
-
-    infoCarousel?.addEventListener(
-        "keydown",
-        (event) => {
-
-            if (
-                event.key ===
-                "ArrowLeft"
-            ) {
-
-                event.preventDefault();
-
-                showInfoSlide(
-                    infoIndex - 1
-                );
-
+            // No interferir con los controles internos de YouTube.
+            if (event.target.closest("iframe")) {
+                return;
             }
 
-            if (
-                event.key ===
-                "ArrowRight"
-            ) {
+            event.preventDefault();
 
-                event.preventDefault();
+            const direction =
+                event.key === "ArrowRight" ? 1 : -1;
 
-                showInfoSlide(
-                    infoIndex + 1
-                );
+            const currentLeft = videosPista.scrollLeft;
 
-            }
+            const nearestCard = videosCards.reduce(
+                (nearest, card) => {
+                    const distance = Math.abs(
+                        card.offsetLeft - currentLeft
+                    );
 
-        }
-    );
+                    const nearestDistance = Math.abs(
+                        nearest.offsetLeft - currentLeft
+                    );
+
+                    return distance < nearestDistance
+                        ? card
+                        : nearest;
+                },
+                videosCards[0]
+            );
+
+            const currentIndex =
+                videosCards.indexOf(nearestCard);
+
+            const nextIndex = Math.max(
+                0,
+                Math.min(
+                    videosCards.length - 1,
+                    currentIndex + direction
+                )
+            );
+
+            videosCards[nextIndex].scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "nearest",
+                inline: "start"
+            });
+        });
+    }
 
     /* =========================================================
        MODAL DE SERVICIOS
        ========================================================= */
 
-    const serviceModal =
-        $("#modalServicio");
+    const serviceModal = $("#modalServicio");
+    const serviceModalClose = $("#cerrarModalServicio");
+    const serviceModalImage = $("#modalServicioImagen");
+    const serviceModalTitle = $("#modalServicioTitulo");
+    const serviceModalDescription = $("#modalServicioDescripcion");
+    const serviceModalLink = $("#modalServicioVerMas");
 
-    const serviceModalClose =
-        $("#cerrarModalServicio");
-
-    const serviceModalImage =
-        $("#modalServicioImagen");
-
-    const serviceModalTitle =
-        $("#modalServicioTitulo");
-
-    const serviceModalDescription =
-        $("#modalServicioDescripcion");
-
-    const serviceModalLink =
-        $("#modalServicioVerMas");
-
-    const serviceCards =
-        $$(".servicio-fotografia-card");
+    const serviceCards = $$(".servicio-fotografia-card");
 
     const serviceLinks = {
-
-        "impresion-fotografica":
-            "contacto.html",
-
-        "fotografia-licenciaturas":
-            "contacto.html",
-
-        "cuadro-premium-aluminio":
-            "contacto.html",
-
-        "album-fotografico":
-            "contacto.html",
-
-        "aluminio-formatos":
-            "contacto.html"
-
+        "impresion-fotografica": "contacto.html",
+        "fotografia-licenciaturas": "contacto.html",
+        "cuadro-premium-aluminio": "contacto.html",
+        "album-fotografico": "contacto.html",
+        "aluminio-formatos": "contacto.html"
     };
 
-    const openDialog =
-        (dialog) => {
+    const openDialog = (dialog) => {
+        if (!dialog) return;
 
-            if (!dialog) {
-                return;
+        if (typeof dialog.showModal === "function") {
+            if (!dialog.open) {
+                dialog.showModal();
             }
-
-            if (
-                typeof dialog.showModal ===
-                "function"
-            ) {
-
-                if (
-                    !dialog.open
-                ) {
-
-                    dialog.showModal();
-
-                }
-
-            } else {
-
-                dialog.setAttribute(
-                    "open",
-                    ""
-                );
-
-            }
-
-        };
-
-    const closeDialog =
-        (dialog) => {
-
-            if (!dialog) {
-                return;
-            }
-
-            if (
-                typeof dialog.close ===
-                "function"
-            ) {
-
-                if (
-                    dialog.open
-                ) {
-
-                    dialog.close();
-
-                }
-
-            } else {
-
-                dialog.removeAttribute(
-                    "open"
-                );
-
-            }
-
-        };
-
-    const openServiceModal =
-        (card) => {
-
-            if (
-                !card ||
-                !serviceModal
-            ) {
-                return;
-            }
-
-            const title =
-                card.dataset.title ||
-                $(
-                    "h3",
-                    card
-                )
-                    ?.textContent
-                    ?.trim() ||
-                "Servicio SublimArts";
-
-            const description =
-                card.dataset.description ||
-                $(
-                    "p",
-                    card
-                )
-                    ?.textContent
-                    ?.trim() ||
-                "";
-
-            const image =
-                card.dataset.image ||
-                $(
-                    "img",
-                    card
-                )
-                    ?.currentSrc ||
-                $(
-                    "img",
-                    card
-                )
-                    ?.src ||
-                "";
-
-            const serviceId =
-                card.dataset.servicio ||
-                "";
-
-            if (
-                serviceModalTitle
-            ) {
-
-                serviceModalTitle.textContent =
-                    title;
-
-            }
-
-            if (
-                serviceModalDescription
-            ) {
-
-                serviceModalDescription.textContent =
-                    description;
-
-            }
-
-            if (
-                serviceModalImage
-            ) {
-
-                serviceModalImage.src =
-                    image;
-
-                serviceModalImage.alt =
-                    title;
-
-            }
-
-            if (
-                serviceModalLink
-            ) {
-
-                serviceModalLink.href =
-                    serviceLinks[
-                        serviceId
-                    ] ||
-                    "contacto.html";
-
-                const separator =
-                    serviceModalLink.href.includes(
-                        "?"
-                    )
-                        ? "&"
-                        : "?";
-
-                serviceModalLink.href +=
-                    `${separator}servicio=${encodeURIComponent(
-                        serviceId ||
-                        title
-                    )}`;
-
-            }
-
-            openDialog(
-                serviceModal
-            );
-
-        };
-
-    serviceCards.forEach(
-        (card) => {
-
-            const button =
-                $(
-                    ".servicio-ver-mas",
-                    card
-                );
-
-            button?.addEventListener(
-                "click",
-                (event) => {
-
-                    event.preventDefault();
-                    event.stopPropagation();
-
-                    openServiceModal(
-                        card
-                    );
-
-                }
-            );
-
+        } else {
+            dialog.setAttribute("open", "");
         }
-    );
+    };
 
-    serviceModalClose?.addEventListener(
-        "click",
-        () => {
+    const closeDialog = (dialog) => {
+        if (!dialog) return;
 
-            closeDialog(
-                serviceModal
-            );
-
-        }
-    );
-
-    serviceModal?.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target ===
-                serviceModal
-            ) {
-
-                closeDialog(
-                    serviceModal
-                );
-
+        if (typeof dialog.close === "function") {
+            if (dialog.open) {
+                dialog.close();
             }
-
+        } else {
+            dialog.removeAttribute("open");
         }
-    );
+    };
+
+    const openServiceModal = (card) => {
+        if (!card || !serviceModal) return;
+
+        const title =
+            card.dataset.title ||
+            $("h3", card)?.textContent?.trim() ||
+            "Servicio SublimArts";
+
+        const description =
+            card.dataset.description ||
+            $("p", card)?.textContent?.trim() ||
+            "";
+
+        const image =
+            card.dataset.image ||
+            $("img", card)?.currentSrc ||
+            $("img", card)?.src ||
+            "";
+
+        const serviceId = card.dataset.servicio || "";
+
+        if (serviceModalTitle) {
+            serviceModalTitle.textContent = title;
+        }
+
+        if (serviceModalDescription) {
+            serviceModalDescription.textContent = description;
+        }
+
+        if (serviceModalImage) {
+            serviceModalImage.src = image;
+            serviceModalImage.alt = title;
+        }
+
+        if (serviceModalLink) {
+            serviceModalLink.href =
+                serviceLinks[serviceId] || "contacto.html";
+
+            const separator =
+                serviceModalLink.href.includes("?") ? "&" : "?";
+
+            serviceModalLink.href +=
+                `${separator}servicio=${encodeURIComponent(
+                    serviceId || title
+                )}`;
+        }
+
+        openDialog(serviceModal);
+    };
+
+    serviceCards.forEach((card) => {
+        const button = $(".servicio-ver-mas", card);
+
+        button?.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            openServiceModal(card);
+        });
+    });
+
+    serviceModalClose?.addEventListener("click", () => {
+        closeDialog(serviceModal);
+    });
+
+    serviceModal?.addEventListener("click", (event) => {
+        if (event.target === serviceModal) {
+            closeDialog(serviceModal);
+        }
+    });
 
     /* =========================================================
        CARRUSEL DE AMBIENTES
@@ -971,194 +486,111 @@ document.addEventListener("DOMContentLoaded", () => {
         trackSelector,
         itemSelector
     ) {
+        if (!container) return;
 
-        if (!container) {
-            return;
-        }
+        const track = $(trackSelector, container);
 
-        const track =
-            $(trackSelector, container);
+        if (!track) return;
 
-        if (!track) {
-            return;
-        }
+        const prev = $(
+            ".carrusel-flecha-anterior",
+            container
+        );
 
-        const prev =
-            $(
-                ".carrusel-flecha-anterior",
-                container
-            );
+        const next = $(
+            ".carrusel-flecha-siguiente",
+            container
+        );
 
-        const next =
-            $(
-                ".carrusel-flecha-siguiente",
-                container
-            );
+        const items = $$(itemSelector, track);
 
-        const items =
-            $$(itemSelector, track);
-
-        if (!items.length) {
-            return;
-        }
+        if (!items.length) return;
 
         let current = 0;
 
-        const getVisible =
-            () => {
+        const getVisible = () => {
+            const width = container.clientWidth;
 
-                const width =
-                    container.clientWidth;
+            if (width <= 650) return 1;
+            if (width <= 1000) return 2;
 
-                if (
-                    width <= 650
-                ) {
-                    return 1;
-                }
+            return 3;
+        };
 
-                if (
-                    width <= 1000
-                ) {
-                    return 2;
-                }
+        const getMaxIndex = () =>
+            Math.max(0, items.length - getVisible());
 
-                return 3;
+        const update = (behavior = "smooth") => {
+            current = Math.min(current, getMaxIndex());
 
-            };
+            const item = items[current];
 
-        const getMaxIndex =
-            () =>
-                Math.max(
-                    0,
-                    items.length -
-                    getVisible()
+            if (!item) return;
+
+            track.scrollTo({
+                left: item.offsetLeft,
+                behavior: reduceMotion ? "auto" : behavior
+            });
+
+            updateCarouselButtons();
+        };
+
+        const updateCarouselButtons = () => {
+            const max = Math.max(
+                0,
+                track.scrollWidth - track.clientWidth
+            );
+
+            const left = track.scrollLeft;
+
+            if (prev) {
+                prev.disabled = left <= 3;
+
+                prev.classList.toggle(
+                    "disabled",
+                    prev.disabled
                 );
-
-        const update =
-            (
-                behavior = "smooth"
-            ) => {
-
-                current =
-                    Math.min(
-                        current,
-                        getMaxIndex()
-                    );
-
-                const item =
-                    items[current];
-
-                if (!item) {
-                    return;
-                }
-
-                track.scrollTo({
-
-                    left:
-                        item.offsetLeft,
-
-                    behavior:
-                        reduceMotion
-                            ? "auto"
-                            : behavior
-
-                });
-
-                updateCarouselButtons();
-
-            };
-
-        const updateCarouselButtons =
-            () => {
-
-                const max =
-                    Math.max(
-                        0,
-                        track.scrollWidth -
-                        track.clientWidth
-                    );
-
-                const left =
-                    track.scrollLeft;
-
-                if (prev) {
-
-                    prev.disabled =
-                        left <= 3;
-
-                    prev.classList.toggle(
-                        "disabled",
-                        prev.disabled
-                    );
-
-                }
-
-                if (next) {
-
-                    next.disabled =
-                        left >= max - 3;
-
-                    next.classList.toggle(
-                        "disabled",
-                        next.disabled
-                    );
-
-                }
-
-            };
-
-        prev?.addEventListener(
-            "click",
-            () => {
-
-                current =
-                    Math.max(
-                        0,
-                        current - 1
-                    );
-
-                update();
-
             }
-        );
 
-        next?.addEventListener(
-            "click",
-            () => {
+            if (next) {
+                next.disabled = left >= max - 3;
 
-                current =
-                    Math.min(
-                        getMaxIndex(),
-                        current + 1
-                    );
-
-                update();
-
+                next.classList.toggle(
+                    "disabled",
+                    next.disabled
+                );
             }
-        );
+        };
+
+        prev?.addEventListener("click", () => {
+            current = Math.max(0, current - 1);
+            update();
+        });
+
+        next?.addEventListener("click", () => {
+            current = Math.min(
+                getMaxIndex(),
+                current + 1
+            );
+
+            update();
+        });
 
         track.addEventListener(
             "scroll",
             updateCarouselButtons,
-            {
-                passive: true
-            }
+            { passive: true }
         );
 
         window.addEventListener(
             "resize",
             () => update("auto"),
-            {
-                passive: true
-            }
+            { passive: true }
         );
 
         /*
          * NO se captura wheel.
-         *
-         * Esto es deliberado:
-         * la rueda sigue controlando
-         * el desplazamiento vertical.
+         * La rueda sigue controlando el desplazamiento vertical.
          */
 
         update("auto");
@@ -1168,218 +600,109 @@ document.addEventListener("DOMContentLoaded", () => {
        REVEAL
        ========================================================= */
 
-    const revealElements =
-        $$(".reveal");
+    const revealElements = $$(".reveal");
 
     if (
         revealElements.length &&
         "IntersectionObserver" in window
     ) {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
 
-        const revealObserver =
-            new IntersectionObserver(
-                (
-                    entries,
-                    observer
-                ) => {
-
-                    entries.forEach(
-                        (entry) => {
-
-                            if (
-                                !entry.isIntersecting
-                            ) {
-                                return;
-                            }
-
-                            entry.target.classList.add(
-                                "visible",
-                                "activo"
-                            );
-
-                            observer.unobserve(
-                                entry.target
-                            );
-
-                        }
+                    entry.target.classList.add(
+                        "visible",
+                        "activo"
                     );
 
-                },
-                {
-                    threshold: 0.12,
-
-                    rootMargin:
-                        "0px 0px -50px 0px"
-                }
-            );
-
-        revealElements.forEach(
-            (element) => {
-
-                revealObserver.observe(
-                    element
-                );
-
+                    observer.unobserve(entry.target);
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -50px 0px"
             }
         );
+
+        revealElements.forEach((element) => {
+            revealObserver.observe(element);
+        });
 
     } else {
-
-        revealElements.forEach(
-            (element) => {
-
-                element.classList.add(
-                    "visible",
-                    "activo"
-                );
-
-            }
-        );
-
+        revealElements.forEach((element) => {
+            element.classList.add("visible", "activo");
+        });
     }
 
     /* =========================================================
        FAQ
        ========================================================= */
 
-    const faqItems =
-        $$(".faq-item");
+    const faqItems = $$(".faq-item");
 
-    faqItems.forEach(
-        (item) => {
+    faqItems.forEach((item) => {
+        item.addEventListener("toggle", () => {
+            if (!item.open) return;
 
-            item.addEventListener(
-                "toggle",
-                () => {
-
-                    if (
-                        !item.open
-                    ) {
-                        return;
-                    }
-
-                    faqItems.forEach(
-                        (other) => {
-
-                            if (
-                                other !== item &&
-                                other.open
-                            ) {
-
-                                other.open =
-                                    false;
-
-                            }
-
-                        }
-                    );
-
+            faqItems.forEach((other) => {
+                if (other !== item && other.open) {
+                    other.open = false;
                 }
-            );
-
-        }
-    );
+            });
+        });
+    });
 
     /* =========================================================
        ENLACES DEL FOOTER
        ========================================================= */
 
-    $$(
-        '.lista-enlaces a[href^="#"]'
-    ).forEach(
-        (link) => {
+    $$('.lista-enlaces a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            const href = link.getAttribute("href");
 
-            link.addEventListener(
-                "click",
-                (event) => {
+            if (!href || href === "#") return;
 
-                    const href =
-                        link.getAttribute(
-                            "href"
-                        );
+            const target = $(href);
 
-                    if (
-                        !href ||
-                        href === "#"
-                    ) {
-                        return;
-                    }
+            if (!target) return;
 
-                    const target =
-                        $(href);
+            event.preventDefault();
 
-                    if (!target) {
-                        return;
-                    }
-
-                    event.preventDefault();
-
-                    smoothScrollTo(
-                        target
-                    );
-
-                }
-            );
-
-        }
-    );
+            smoothScrollTo(target);
+        });
+    });
 
     /* =========================================================
        ENLACES "#" VACÍOS
        ========================================================= */
 
-    $$(
-        'a[href="#"]'
-    ).forEach(
-        (link) => {
-
-            link.addEventListener(
-                "click",
-                (event) => {
-
-                    event.preventDefault();
-
-                }
-            );
-
-        }
-    );
+    $('a[href="#"]') &&
+        $$('a[href="#"]').forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+            });
+        });
 
     /* =========================================================
        IMÁGENES ROTAS
        ========================================================= */
 
-    $$("img").forEach(
-        (image) => {
-
-            image.addEventListener(
-                "error",
-                () => {
-
-                    image.classList.add(
-                        "imagen-error"
-                    );
-
-                },
-                {
-                    once: true
-                }
-            );
-
-        }
-    );
+    $$("img").forEach((image) => {
+        image.addEventListener(
+            "error",
+            () => {
+                image.classList.add("imagen-error");
+            },
+            { once: true }
+        );
+    });
 
     /* =========================================================
        ESTADO INICIAL
        ========================================================= */
 
-    showHeroSlide(
-        heroIndex
-    );
-
-    showInfoSlide(
-        infoIndex
-    );
+    showHeroSlide(heroIndex);
 
     console.log(
         "SublimArts: JavaScript cargado correctamente."
@@ -1397,35 +720,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!pista) return;
 
-    const cards = [...pista.querySelectorAll(".personaliza-card")];
+    const cards = [
+        ...pista.querySelectorAll(".personaliza-card")
+    ];
 
     if (!cards.length) return;
 
     pista.setAttribute("tabindex", "0");
+
     pista.setAttribute(
         "aria-label",
         "Opciones para personalizar tu cuadro"
     );
 
     pista.addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+        if (
+            event.key !== "ArrowLeft" &&
+            event.key !== "ArrowRight"
+        ) {
             return;
         }
 
         event.preventDefault();
 
-        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const direction =
+            event.key === "ArrowRight" ? 1 : -1;
+
         const currentLeft = pista.scrollLeft;
+
         const nearest = cards.reduce((best, card) => {
-            const distance = Math.abs(card.offsetLeft - currentLeft);
-            const bestDistance = Math.abs(best.offsetLeft - currentLeft);
+            const distance = Math.abs(
+                card.offsetLeft - currentLeft
+            );
+
+            const bestDistance = Math.abs(
+                best.offsetLeft - currentLeft
+            );
+
             return distance < bestDistance ? card : best;
         }, cards[0]);
 
         const index = cards.indexOf(nearest);
+
         const nextIndex = Math.max(
             0,
-            Math.min(cards.length - 1, index + direction)
+            Math.min(
+                cards.length - 1,
+                index + direction
+            )
         );
 
         pista.scrollTo({
