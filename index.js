@@ -1,64 +1,787 @@
-// Reemplaza este valor por tu número de WhatsApp en formato internacional, sin + ni espacios.
-const WHATSAPP_NUMBER = '569XXXXXXXX';
+"use strict";
 
-const whatsappUrl = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+document.addEventListener("DOMContentLoaded", () => {
+    const $ = (selector, scope = document) =>
+        scope?.querySelector?.(selector) || null;
 
-document.querySelectorAll('.wa-link').forEach((link) => {
-  link.href = whatsappUrl(link.dataset.message || 'Hola, quiero cotizar un servicio de fotografía.');
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
+    const $$ = (selector, scope = document) =>
+        scope?.querySelectorAll
+            ? [...scope.querySelectorAll(selector)]
+            : [];
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    /* =========================================================
+       HELPERS
+       ========================================================= */
+
+    const lockBody = () => {
+        document.body.classList.add("menu-abierto");
+    };
+
+    const unlockBody = () => {
+        document.body.classList.remove("menu-abierto");
+    };
+
+    const smoothScrollTo = (target) => {
+        if (!target) return;
+
+        const header = $(".header-principal");
+
+        const headerHeight = header
+            ? header.getBoundingClientRect().height
+            : 0;
+
+        const top =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerHeight -
+            12;
+
+        window.scrollTo({
+            top: Math.max(0, top),
+            behavior: reduceMotion ? "auto" : "smooth"
+        });
+    };
+
+    /* =========================================================
+       NAVEGACIÓN DESKTOP + MOBILE
+       ========================================================= */
+
+    const menuButton = $("#botonMenuMobile");
+    const menu = $("#menuPrincipal");
+    const overlay = $("#menuOverlay");
+    const categoryButton = $(".enlace-menu-desplegable");
+    const categoryMenu = $("#submenuCategorias");
+
+    /* =========================================================
+       SUBMENÚ CATEGORÍAS
+       ========================================================= */
+
+    const closeCategoryMenu = () => {
+        if (!categoryButton || !categoryMenu) return;
+
+        categoryButton.setAttribute("aria-expanded", "false");
+        categoryMenu.classList.remove("abierto");
+        categoryMenu.hidden = true;
+    };
+
+    const openCategoryMenu = () => {
+        if (!categoryButton || !categoryMenu) return;
+
+        categoryButton.setAttribute("aria-expanded", "true");
+        categoryMenu.classList.add("abierto");
+        categoryMenu.hidden = false;
+    };
+
+    const toggleCategoryMenu = (event) => {
+        event?.preventDefault();
+        event?.stopPropagation();
+
+        const open =
+            categoryButton?.getAttribute("aria-expanded") === "true";
+
+        if (open) {
+            closeCategoryMenu();
+        } else {
+            openCategoryMenu();
+        }
+    };
+
+    /* =========================================================
+       MENÚ MOBILE
+       ========================================================= */
+
+    const closeMobileMenu = () => {
+        if (!menuButton || !menu) return;
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menú");
+
+        menu.classList.remove("activo");
+        overlay?.classList.remove("activo");
+
+        unlockBody();
+    };
+
+    const openMobileMenu = () => {
+        if (!menuButton || !menu) return;
+
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Cerrar menú");
+
+        menu.classList.add("activo");
+        overlay?.classList.add("activo");
+
+        lockBody();
+    };
+
+    menuButton?.addEventListener("click", () => {
+        const open =
+            menuButton.getAttribute("aria-expanded") === "true";
+
+        if (open) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+    });
+
+    overlay?.addEventListener("click", closeMobileMenu);
+    categoryButton?.addEventListener("click", toggleCategoryMenu);
+
+    /* =========================================================
+       ENLACES DEL SUBMENÚ
+       ========================================================= */
+
+    $$(".submenu a").forEach((link) => {
+        link.addEventListener("click", () => {
+            closeCategoryMenu();
+            closeMobileMenu();
+        });
+    });
+
+    /* =========================================================
+       ENLACES INTERNOS
+       ========================================================= */
+
+    $$(".enlace-menu[href^='#']").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            const id = link.getAttribute("href");
+
+            if (!id || id === "#") return;
+
+            const target = $(id);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            closeCategoryMenu();
+            closeMobileMenu();
+
+            smoothScrollTo(target);
+
+            history.replaceState(null, "", id);
+        });
+    });
+
+    /* =========================================================
+       CERRAR CATEGORÍAS AL HACER CLICK FUERA
+       ========================================================= */
+
+    document.addEventListener("click", (event) => {
+        if (
+            categoryMenu &&
+            categoryButton &&
+            !event.target.closest(".menu-con-desplegable")
+        ) {
+            closeCategoryMenu();
+        }
+    });
+
+    /* =========================================================
+       ESC
+       ========================================================= */
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeCategoryMenu();
+            closeMobileMenu();
+        }
+    });
+
+    /* =========================================================
+       CAMBIO DESKTOP / MOBILE
+       ========================================================= */
+
+    window.addEventListener(
+        "resize",
+        () => {
+            if (window.innerWidth > 900) {
+                closeMobileMenu();
+            }
+        },
+        { passive: true }
+    );
+
+    /* =========================================================
+       HERO / PORTADA
+       ========================================================= */
+
+    const heroSlides = $$(".hero-slide");
+    const heroIndicators = $$(".hero-indicador");
+
+    let heroIndex = heroSlides.findIndex((slide) =>
+        slide.classList.contains("activo")
+    );
+
+    if (heroIndex < 0) {
+        heroIndex = 0;
+    }
+
+    const showHeroSlide = (index) => {
+        if (!heroSlides.length) return;
+
+        heroIndex =
+            (index + heroSlides.length) % heroSlides.length;
+
+        heroSlides.forEach((slide, i) => {
+            slide.classList.toggle("activo", i === heroIndex);
+        });
+
+        heroIndicators.forEach((indicator, i) => {
+            indicator.classList.toggle("activo", i === heroIndex);
+
+            indicator.setAttribute(
+                "aria-current",
+                i === heroIndex ? "true" : "false"
+            );
+        });
+    };
+
+    heroIndicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => {
+            showHeroSlide(index);
+        });
+    });
+
+    let heroTimer = null;
+
+    const startHero = () => {
+        if (reduceMotion || heroSlides.length < 2) return;
+
+        clearInterval(heroTimer);
+
+        heroTimer = setInterval(() => {
+            if (!document.hidden) {
+                showHeroSlide(heroIndex + 1);
+            }
+        }, 6000);
+    };
+
+    startHero();
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            clearInterval(heroTimer);
+        } else {
+            startHero();
+        }
+    });
+
+    /* =========================================================
+       VIDEOS DE IMPRESIÓN SOBRE ALUMINIO
+       ========================================================= */
+
+    const videosPista = $(".videos-aluminio-pista");
+    const videosCards = $$(".video-aluminio-card", videosPista);
+
+    if (videosPista && videosCards.length) {
+        videosPista.setAttribute("tabindex", "0");
+
+        videosPista.setAttribute(
+            "aria-label",
+            "Videos sobre impresión y sublimación en aluminio. Usa las flechas izquierda y derecha para desplazarte."
+        );
+
+        videosPista.addEventListener("keydown", (event) => {
+            if (
+                event.key !== "ArrowLeft" &&
+                event.key !== "ArrowRight"
+            ) {
+                return;
+            }
+
+            if (event.target.closest("iframe")) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const direction =
+                event.key === "ArrowRight" ? 1 : -1;
+
+            const currentLeft = videosPista.scrollLeft;
+
+            const nearestCard = videosCards.reduce(
+                (nearest, card) => {
+                    const distance = Math.abs(
+                        card.offsetLeft - currentLeft
+                    );
+
+                    const nearestDistance = Math.abs(
+                        nearest.offsetLeft - currentLeft
+                    );
+
+                    return distance < nearestDistance
+                        ? card
+                        : nearest;
+                },
+                videosCards[0]
+            );
+
+            const currentIndex =
+                videosCards.indexOf(nearestCard);
+
+            const nextIndex = Math.max(
+                0,
+                Math.min(
+                    videosCards.length - 1,
+                    currentIndex + direction
+                )
+            );
+
+            videosCards[nextIndex].scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "nearest",
+                inline: "start"
+            });
+        });
+    }
+
+    /* =========================================================
+       MODAL DE SERVICIOS
+       ========================================================= */
+
+    const serviceModal = $("#modalServicio");
+    const serviceModalClose = $("#cerrarModalServicio");
+    const serviceModalImage = $("#modalServicioImagen");
+    const serviceModalTitle = $("#modalServicioTitulo");
+    const serviceModalDescription = $("#modalServicioDescripcion");
+    const serviceModalLink = $("#modalServicioVerMas");
+
+    const serviceCards = $$(".servicio-fotografia-card");
+
+    const serviceLinks = {
+        "impresion-fotografica": "impresionYalbum.html",
+        "fotografia-licenciaturas": "licenciatura.html",
+        "cuadro-premium-aluminio": "animeGamer.html",
+        "album-fotografico": "impresionYalbum.html",
+        "aluminio-formatos": "sublimacion.html"
+    };
+
+    const openDialog = (dialog) => {
+        if (!dialog) return;
+
+        if (typeof dialog.showModal === "function") {
+            if (!dialog.open) {
+                dialog.showModal();
+            }
+        } else {
+            dialog.setAttribute("open", "");
+        }
+    };
+
+    const closeDialog = (dialog) => {
+        if (!dialog) return;
+
+        if (typeof dialog.close === "function") {
+            if (dialog.open) {
+                dialog.close();
+            }
+        } else {
+            dialog.removeAttribute("open");
+        }
+    };
+
+    const openServiceModal = (card) => {
+        if (!card || !serviceModal) return;
+
+        const title =
+            card.dataset.title ||
+            $("h3", card)?.textContent?.trim() ||
+            "Servicio SublimArts";
+
+        const description =
+            card.dataset.description ||
+            $("p", card)?.textContent?.trim() ||
+            "";
+
+        const image =
+            card.dataset.image ||
+            $("img", card)?.currentSrc ||
+            $("img", card)?.src ||
+            "";
+
+        const serviceId = card.dataset.servicio || "";
+
+        if (serviceModalTitle) {
+            serviceModalTitle.textContent = title;
+        }
+
+        if (serviceModalDescription) {
+            serviceModalDescription.textContent = description;
+        }
+
+        if (serviceModalImage) {
+            serviceModalImage.src = image;
+            serviceModalImage.alt = title;
+        }
+
+        if (serviceModalLink) {
+            serviceModalLink.href =
+                serviceLinks[serviceId] || "contacto.html";
+
+            const separator =
+                serviceModalLink.href.includes("?") ? "&" : "?";
+
+            serviceModalLink.href +=
+                `${separator}servicio=${encodeURIComponent(
+                    serviceId || title
+                )}`;
+        }
+
+        openDialog(serviceModal);
+    };
+
+    serviceCards.forEach((card) => {
+        const button = $(".servicio-ver-mas", card);
+
+        button?.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            openServiceModal(card);
+        });
+    });
+
+    serviceModalClose?.addEventListener("click", () => {
+        closeDialog(serviceModal);
+    });
+
+    serviceModal?.addEventListener("click", (event) => {
+        if (event.target === serviceModal) {
+            closeDialog(serviceModal);
+        }
+    });
+
+    /* =========================================================
+       CARRUSEL DE AMBIENTES
+       ========================================================= */
+
+    setupHorizontalCarousel(
+        $("#muroCarrusel"),
+        "#muroPista",
+        ".muro-item"
+    );
+
+    /* =========================================================
+       GALERÍA HORIZONTAL DE MOUSE PADS
+       ========================================================= */
+
+    setupHorizontalCarousel(
+        $("#personaliza"),
+        "#mousepadsPista",
+        ".personaliza-card"
+    );
+
+    /* =========================================================
+       CARRUSEL DESTACADOS
+       ========================================================= */
+
+    setupHorizontalCarousel(
+        $("#destacadosCarrusel"),
+        "#destacadosPista",
+        ".destacado-card"
+    );
+
+    /* =========================================================
+       FUNCIÓN GENERAL PARA CARRUSELES HORIZONTALES
+       ========================================================= */
+
+    function setupHorizontalCarousel(
+        container,
+        trackSelector,
+        itemSelector
+    ) {
+        if (!container) return;
+
+        const track = $(trackSelector, container);
+
+        if (!track) return;
+
+        const prev = $(
+            ".carrusel-flecha-anterior",
+            container
+        );
+
+        const next = $(
+            ".carrusel-flecha-siguiente",
+            container
+        );
+
+        const items = $$(itemSelector, track);
+
+        if (!items.length) return;
+
+        let current = 0;
+
+        const getVisible = () => {
+            const width = container.clientWidth;
+
+            if (width <= 650) return 1;
+            if (width <= 1000) return 2;
+
+            return 3;
+        };
+
+        const getMaxIndex = () =>
+            Math.max(0, items.length - getVisible());
+
+        const update = (behavior = "smooth") => {
+            current = Math.min(current, getMaxIndex());
+
+            const item = items[current];
+
+            if (!item) return;
+
+            track.scrollTo({
+                left: item.offsetLeft,
+                behavior: reduceMotion ? "auto" : behavior
+            });
+
+            updateCarouselButtons();
+        };
+
+        const updateCarouselButtons = () => {
+            const max = Math.max(
+                0,
+                track.scrollWidth - track.clientWidth
+            );
+
+            const left = track.scrollLeft;
+
+            if (prev) {
+                prev.disabled = left <= 3;
+
+                prev.classList.toggle(
+                    "disabled",
+                    prev.disabled
+                );
+            }
+
+            if (next) {
+                next.disabled = left >= max - 3;
+
+                next.classList.toggle(
+                    "disabled",
+                    next.disabled
+                );
+            }
+        };
+
+        prev?.addEventListener("click", () => {
+            current = Math.max(0, current - 1);
+            update();
+        });
+
+        next?.addEventListener("click", () => {
+            current = Math.min(
+                getMaxIndex(),
+                current + 1
+            );
+
+            update();
+        });
+
+        track.addEventListener(
+            "scroll",
+            updateCarouselButtons,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            () => update("auto"),
+            { passive: true }
+        );
+
+        update("auto");
+    }
+
+    /* =========================================================
+       REVEAL
+       ========================================================= */
+
+    const revealElements = $$(".reveal");
+
+    if (
+        revealElements.length &&
+        "IntersectionObserver" in window
+    ) {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.classList.add(
+                        "visible",
+                        "activo"
+                    );
+
+                    observer.unobserve(entry.target);
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -50px 0px"
+            }
+        );
+
+        revealElements.forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+    } else {
+        revealElements.forEach((element) => {
+            element.classList.add("visible", "activo");
+        });
+    }
+
+    /* =========================================================
+       FAQ
+       ========================================================= */
+
+    const faqItems = $$(".faq-item");
+
+    faqItems.forEach((item) => {
+        item.addEventListener("toggle", () => {
+            if (!item.open) return;
+
+            faqItems.forEach((other) => {
+                if (other !== item && other.open) {
+                    other.open = false;
+                }
+            });
+        });
+    });
+
+    /* =========================================================
+       ENLACES DEL FOOTER
+       ========================================================= */
+
+    $$('.lista-enlaces a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            const href = link.getAttribute("href");
+
+            if (!href || href === "#") return;
+
+            const target = $(href);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            smoothScrollTo(target);
+        });
+    });
+
+    /* =========================================================
+       ENLACES "#" VACÍOS
+       ========================================================= */
+
+    $('a[href="#"]') &&
+        $$('a[href="#"]').forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+            });
+        });
+
+    /* =========================================================
+       IMÁGENES ROTAS
+       ========================================================= */
+
+    $$("img").forEach((image) => {
+        image.addEventListener(
+            "error",
+            () => {
+                image.classList.add("imagen-error");
+            },
+            { once: true }
+        );
+    });
+
+    /* =========================================================
+       ESTADO INICIAL
+       ========================================================= */
+
+    showHeroSlide(heroIndex);
+
+    console.log(
+        "SublimArts: JavaScript cargado correctamente."
+    );
 });
 
-const menuButton = document.querySelector('#menu-button');
-const nav = document.querySelector('#main-nav');
-menuButton.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuButton.classList.toggle('open', isOpen);
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+
+/* =========================================================
+   SUBLIMARTS — INTERACCIÓN FINAL DE PERSONALIZA
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const pista = document.querySelector(".personaliza-pista");
+
+    if (!pista) return;
+
+    const cards = [
+        ...pista.querySelectorAll(".personaliza-card")
+    ];
+
+    if (!cards.length) return;
+
+    pista.setAttribute("tabindex", "0");
+
+    pista.setAttribute(
+        "aria-label",
+        "Opciones para personalizar tu cuadro"
+    );
+
+    pista.addEventListener("keydown", (event) => {
+        if (
+            event.key !== "ArrowLeft" &&
+            event.key !== "ArrowRight"
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const direction =
+            event.key === "ArrowRight" ? 1 : -1;
+
+        const currentLeft = pista.scrollLeft;
+
+        const nearest = cards.reduce((best, card) => {
+            const distance = Math.abs(
+                card.offsetLeft - currentLeft
+            );
+
+            const bestDistance = Math.abs(
+                best.offsetLeft - currentLeft
+            );
+
+            return distance < bestDistance ? card : best;
+        }, cards[0]);
+
+        const index = cards.indexOf(nearest);
+
+        const nextIndex = Math.max(
+            0,
+            Math.min(
+                cards.length - 1,
+                index + direction
+            )
+        );
+
+        pista.scrollTo({
+            left: cards[nextIndex].offsetLeft,
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+                ? "auto"
+                : "smooth"
+        });
+    });
 });
-nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuButton.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-}));
-
-const filters = document.querySelectorAll('[data-filter]');
-const photos = document.querySelectorAll('.photo-card');
-filters.forEach((filter) => filter.addEventListener('click', () => {
-  const category = filter.dataset.filter;
-  filters.forEach((item) => { item.classList.remove('active'); item.setAttribute('aria-selected', 'false'); });
-  filter.classList.add('active');
-  filter.setAttribute('aria-selected', 'true');
-  photos.forEach((photo) => { photo.hidden = category !== 'todo' && photo.dataset.category !== category; });
-}));
-
-const modal = document.querySelector('#gallery-modal');
-const modalImage = document.querySelector('#modal-image');
-photos.forEach((photo) => photo.addEventListener('click', () => {
-  modalImage.src = photo.dataset.image;
-  modalImage.alt = photo.querySelector('img').alt;
-  document.querySelector('#modal-category').textContent = photo.dataset.category;
-  document.querySelector('#modal-title').textContent = photo.dataset.title;
-  document.querySelector('#modal-description').textContent = photo.dataset.description;
-  modal.showModal();
-}));
-document.querySelector('.modal-close').addEventListener('click', () => modal.close());
-modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });
-
-document.querySelector('#quote-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const name = String(form.get('name')).trim();
-  const email = String(form.get('email')).trim();
-  const notice = document.querySelector('#form-notice');
-  if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email)) {
-    notice.textContent = 'Revisa tu nombre y correo para continuar.';
-    return;
-  }
-  const message = `Hola, soy ${name}. Quiero cotizar ${form.get('service')}. Fecha aproximada: ${form.get('date') || 'por definir'}. ${form.get('message') || ''}`;
-  notice.textContent = 'Abriendo WhatsApp con tu solicitud lista para enviar.';
-  window.open(whatsappUrl(message), '_blank', 'noopener,noreferrer');
-});
-
-document.querySelector('#year').textContent = new Date().getFullYear();

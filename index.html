@@ -24,7 +24,6 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="sublimacion.css">
     <link rel="stylesheet" href="css/index.css">
 
     <script type="application/ld+json">
@@ -321,19 +320,38 @@
                 <p class="eyebrow">SERVICIOS SUBLIMARTS</p>
                 <h2 class="titulo-seccion">Fotografía e impresión para conservar tus momentos</h2>
                 <p class="subtitulo-seccion">
-                    Siete formas de convertir tus fotografías e ideas en recuerdos físicos,
+                    3 formas de convertir tus fotografías e ideas en recuerdos físicos,
                     manteniendo una presentación cuidada y profesional.
                 </p>
 
                 <div class="servicios-fotografia-grid">
 
+
+                    <article class="servicio-fotografia-card reveal"
+                        data-servicio="cuadro-premium-aluminio"
+                        data-title="Cuadro Premium sublimado en aluminio"
+                        data-description="Cuadro Premium sublimado sobre aluminio de 0,45 mm con marco de aluminio, en formato máximo de 30 × 40 cm."
+                        data-image="img/Tríptico costero sobre consola moderna.png">
+                        <div class="servicio-fotografia-imagen">
+                            <img src="img/Tríptico costero sobre consola moderna.png"
+                                 alt="impresion para cuadros de licenciatura en aluminio"
+                                 loading="lazy">
+                        </div>
+                        <div class="servicio-fotografia-contenido">
+                            <span class="servicio-numero">04</span>
+                            <h3>Cuadro para licenciatura Premium en aluminio</h3>
+                            <p>Aluminio 0,45 mm, marco de aluminio y formato máximo de 30 × 40 cm.</p>
+                            <button type="button" class="servicio-ver-mas">Ver más <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </article>
+
                     <article class="servicio-fotografia-card reveal"
                         data-servicio="impresion-fotografica"
                         data-title="Impresión fotográfica"
-                        data-description="Impresión fotográfica de máxima calidad, con formatos de hasta A4. Ideal para conservar, regalar o utilizar tus fotografías en otros proyectos."
-                        data-image="img/anime-gamer/akatskinuevo1.png">
+                        data-description="Impresión fotográfica de alta calidad en distintos formatos. Descubre nuestras opciones para conservar y regalar tus mejores recuerdos."
+                        data-image="https://i.pinimg.com/1200x/85/be/5e/85be5efa8c585cb0887775e1b125c13c.jpg">
                         <div class="servicio-fotografia-imagen">
-                            <img src="img/anime-gamer/akatskinuevo1.png"
+                            <img src="https://i.pinimg.com/1200x/85/be/5e/85be5efa8c585cb0887775e1b125c13c.jpg"
                                  alt="Cuadro Premium sublimado en aluminio"
                                  loading="lazy">
                         </div>
@@ -348,35 +366,17 @@
                     <article class="servicio-fotografia-card reveal"
                         data-servicio="fotografia-licenciaturas"
                         data-title="Fotografía para licenciaturas"
-                        data-description="Servicio fotográfico enfocado en licenciaturas, pensado para capturar fotografías individuales, grupales y recuerdos especiales de esta etapa."
-                        data-image="https://i.pinimg.com/1200x/85/be/5e/85be5efa8c585cb0887775e1b125c13c.jpg">
+                        data-description="Sesiones fotográficas para licenciaturas, con fotografías individuales, grupales y recuerdos especiales de esta etapa."
+                        data-image="img/anime-gamer/licenciaturafrente.png">
                         <div class="servicio-fotografia-imagen">
-                            <img src="https://i.pinimg.com/1200x/85/be/5e/85be5efa8c585cb0887775e1b125c13c.jpg"
+                            <img src="img/anime-gamer/licenciaturafrente.png"
                                  alt="Fotografía para licenciaturas"
                                  loading="lazy">
                         </div>
                         <div class="servicio-fotografia-contenido">
                             <span class="servicio-numero">02</span>
-                            <h3>Impresion de fotografias en distintos tamaños descubres nuestras ofertas...</h3>
+                            <h3>Fotografía para licenciaturas</h3>
                             <p>Capturamos el momento y lo convertimos en un recuerdo preparado para durar.</p>
-                            <button type="button" class="servicio-ver-mas">Ver más <i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </article>
-
-                    <article class="servicio-fotografia-card reveal"
-                        data-servicio="cuadro-premium-aluminio"
-                        data-title="Cuadro Premium sublimado en aluminio"
-                        data-description="Cuadro Premium sublimado sobre aluminio de 0,45 mm con marco de aluminio, en formato máximo de 30 × 40 cm."
-                        data-image="img/anime-gamer/licenciatura.png">
-                        <div class="servicio-fotografia-imagen">
-                            <img src="img/anime-gamer/licenciaturafrente.png"
-                                 alt="impresion para cuadros de licenciatura en aluminio"
-                                 loading="lazy">
-                        </div>
-                        <div class="servicio-fotografia-contenido">
-                            <span class="servicio-numero">04</span>
-                            <h3>Cuadro para licenciatura Premium en aluminio</h3>
-                            <p>Aluminio 0,45 mm, marco de aluminio y formato máximo de 30 × 40 cm.</p>
                             <button type="button" class="servicio-ver-mas">Ver más <i class="fas fa-arrow-right"></i></button>
                         </div>
                     </article>
@@ -398,7 +398,7 @@
                     <span class="eyebrow">SERVICIO SUBLIMARTS</span>
                     <h2 id="modalServicioTitulo"></h2>
                     <p id="modalServicioDescripcion"></p>
-                    <a id="modalServicioVerMas" class="boton-banner" href="#">
+                    <a id="modalServicioVerMas" class="boton-banner" href="">
                         <span class="boton-texto">Ver más</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
@@ -416,7 +416,7 @@
                     <div class="producto-principal-imagen reveal">
                         <!-- CAMBIA SOLO EL SRC PARA CAMBIAR LA IMAGEN -->
                         <img
-                            src="https://img.staticdj.com/124aff1df717fc19bbef7f03e8fb64a7_1000x.webp"
+                            src="img/Tríptico costero sobre sofá moderno.png"
                             alt="Cuadro personalizado de aluminio HD de 30 x 40 centímetros"
                             width="900"
                             height="900"
@@ -637,72 +637,51 @@
             </div>
         </section>
 
-        <!-- 6. PERSONALIZA TU CUADRO -->
+        <!-- 6. GALERÍA DE MOUSE PADS PERSONALIZADOS -->
         <section class="seccion-personaliza" id="personaliza">
             <div class="contenedor-seccion">
-                <h2 class="titulo-seccion reveal">Personaliza tu cuadro</h2>
-                <p class="subtitulo-seccion reveal">Envíanos lo que quieras convertir en aluminio HD</p>
+                <h2 class="titulo-seccion reveal">Mouse pads personalizados</h2>
+                <p class="subtitulo-seccion reveal">Diseños únicos para tu escritorio, con tus personajes, fotografías o ideas favoritas.</p>
 
-                <div class="personaliza-pista">
-                    <a href="catalogo.html" class="personaliza-card reveal">
-                        <img src="https://i.pinimg.com/1200x/41/3c/ba/413cbada70c85f8cb491aefd5098a86f.jpg" alt="Personalización con fotos de mascotas" loading="lazy" width="500" height="500">
-                        <div class="personaliza-texto">
-                            <h3>Mascotas</h3>
-                            <p>Esa foto de tu mascota que amas, en aluminio HD.</p>
-                        </div>
-                    </a>
-                    <a href="catalogo.html" class="personaliza-card reveal">
-                        <img src="img/anime-gamer/ChatGPT Image 19 jul 2026, 12_51_33 a.m..png" alt="Personalización estilo anime" loading="lazy" width="500" height="500">
-                        <div class="personaliza-texto">
-                            <h3>Anime</h3>
-                            <p>Tu personaje favorito, con colores vibrantes y nitidez total.</p>
-                        </div>
-                    </a>
-                    <a href="catalogo.html" class="personaliza-card reveal">
-                        <img src="https://i.pinimg.com/736x/82/b1/2d/82b12d008554aa685aacb3d0c07f145a.jpg" alt="Personalización con fotos familiares" loading="lazy" width="500" height="500">
-                        <div class="personaliza-texto">
-                            <h3>Fotos familiares</h3>
-                            <p>Recuerdos que merecen algo más que un marco común.</p>
-                        </div>
+                <div class="personaliza-pista" id="mousepadsPista" tabindex="0" aria-label="Galería horizontal de mouse pads personalizados">
+                    <a href="contacto.html" class="personaliza-card reveal">
+                        <img src="img/mauspad/Astronauta en el escritorio gamer neón.png" alt="Mouse pad personalizado con diseño gamer" loading="lazy" width="900" height="650">
+                        <div class="personaliza-texto"><h3>Estilo gamer</h3><p>Diseños para tu espacio de juego.</p></div>
                     </a>
                     <a href="contacto.html" class="personaliza-card reveal">
-                        <img src="https://i.pinimg.com/736x/b8/a0/aa/b8a0aaa387d28ca0d0b6edd9dda6ca9b.jpg" alt="Personalización con paisajes e ilustraciones" loading="lazy" width="500" height="500">
-                        <div class="personaliza-texto">
-                            <h3>Ilustraciones y diseños</h3>
-                            <p>Arte digital, dibujos o diseños propios, listos para la pared.</p>
-                        </div>
+                        <img src="img/mauspad/Configuración gamer cósmica con iluminación RGB.png" alt="Mouse pad personalizado con anime" loading="lazy" width="900" height="650">
+                        <div class="personaliza-texto"><h3>Anime</h3><p>Tus personajes favoritos en tu escritorio.</p></div>
                     </a>
                     <a href="contacto.html" class="personaliza-card reveal">
-                        <img src="https://i.pinimg.com/736x/b8/a0/aa/b8a0aaa387d28ca0d0b6edd9dda6ca9b.jpg" alt="Personalización con paisajes e ilustraciones" loading="lazy" width="500" height="500">
-                        <div class="personaliza-texto">
-                            <h3>Ilustraciones y diseños</h3>
-                            <p>Arte digital, dibujos o diseños propios, listos para la pared.</p>
-                        </div>
+                        <img src="img/mauspad/Variedad de mouse pads anime y gamer.png" alt="Mouse pad personalizado con fotografía" loading="lazy" width="900" height="650">
+                        <div class="personaliza-texto"><h3>Fotografías</h3><p>Convierte tus recuerdos en un accesorio único.</p></div>
                     </a>
                     <a href="contacto.html" class="personaliza-card reveal">
-                        <img src="https://i.pinimg.com/736x/b8/a0/aa/b8a0aaa387d28ca0d0b6edd9dda6ca9b.jpg" alt="Personalización con paisajes e ilustraciones" loading="lazy" width="500" height="500">
-                        <div class="personaliza-texto">
-                            <h3>Ilustraciones y diseños</h3>
-                            <p>Arte digital, dibujos o diseños propios, listos para la pared.</p>
-                        </div>
+                        <img src="img/mauspad/Alfombrilla Gamer Anime con Aura Eléctrica.png" alt="Mouse pad personalizado con diseño deportivo" loading="lazy" width="900" height="650">
+                        <div class="personaliza-texto"><h3>Deportes</h3><p>Colores y diseños de tu pasión.</p></div>
+                    </a>
+                    <a href="contacto.html" class="personaliza-card reveal">
+                        <img src="img/mouse-pads/mousepad-05.jpg" alt="Mouse pad personalizado con automóvil" loading="lazy" width="900" height="650">
+                        <div class="personaliza-texto"><h3>Autos y motos</h3><p>Personaliza tu espacio a tu manera.</p></div>
                     </a>
                 </div>
 
                 <div class="personaliza-cta reveal">
-                    <a href="https://wa.me/56912345678?text=Hola%20SublimArts,%20quiero%20personalizar%20mi%20cuadro" class="boton-banner" target="_blank" rel="noopener noreferrer">
-                        <span class="boton-texto">Quiero personalizar mi cuadro</span>
+                    <a href="https://wa.me/56912345678?text=Hola%20SublimArts,%20quiero%20personalizar%20un%20mouse%20pad" class="boton-banner" target="_blank" rel="noopener noreferrer">
+                        <span class="boton-texto">Quiero personalizar mi mouse pad</span>
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
         </section>
+        
 
 
         <!-- 8. UN CUADRO EN TU MURO -->
         <section class="seccion-muro" id="muro">
             <div class="contenedor-seccion">
                 <h2 class="titulo-seccion reveal">Un cuadro de aluminio en tu hogar</h2>
-                <p class="subtitulo-seccion reveal">✨ Acabado mate premium · Marco flotante incluido · Brillo y nitidez incomparables</p>
+                <p class="subtitulo-seccion reveal">Composiciones de 2 o 3 paneles · Cada cuadro mide 30 × 40 cm · Aluminio de 1 mm · Sistema de anclaje trasero</p>
 
                 <div class="carrusel-contenedor" id="muroCarrusel" aria-label="Galería de ambientes">
                     <button class="carrusel-flecha carrusel-flecha-anterior" type="button" aria-label="Ambiente anterior">
@@ -712,28 +691,20 @@
                     <div class="carrusel-vista">
                         <div class="carrusel-pista" id="muroPista">
                             <div class="muro-item">
-                                <img src="https://img.staticdj.com/75c4235ba84a62bd203cc39472bd63bb_2056x.jpg" alt="Cuadro en sala de estar" loading="lazy" width="1000" height="667">
-                                <div class="muro-overlay">
-                                    <p><i class="fas fa-home" aria-hidden="true"></i> Sala de Estar</p>
-                                </div>
+                                <img src="img/seccionados/Imagen de ChatGPT 24 dic 2026, 12_29_09 a.m.png" alt="Composición fotográfica dividida en dos cuadros de aluminio de 30 por 40 centímetros" loading="lazy" width="1000" height="750">
+                                <div class="muro-overlay"><p>Composición de 2 cuadros · 30 × 40 cm</p></div>
                             </div>
                             <div class="muro-item">
-                                <img src="https://scontent.fscl38-1.fna.fbcdn.net/v/t39.30808-6/763847788_122126447745207747_6056750299802978879_n.jpg?stp=dst-jpg_tt6&cstp=mx1086x1448&ctp=s1086x1448&_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFVCeAsckEQegR5vGExVpTY7RulKzX0cwftG6UrNfRzB3xhhuXbvj-rxCIEgw9PfjIF9QvmkUPAVjhlTpeuD77w&_nc_ohc=DuvdEkGk2mcQ7kNvwFMLKQT&_nc_oc=AdpkncBfbRH4sPvBJJAgeFnpDix07vdJYxiIyihop3R8tj02heX9Xl15MIbe_JVusQM&_nc_zt=23&_nc_ht=scontent.fscl38-1.fna&_nc_gid=polKPGRYl33mP0SyRm22AQ&_nc_ss=7b2a8&oh=00_AQEreZU9HcDTFVoOMfl_v4txhIW21SwHTvv3FhRUXxUWQw&oe=6A7B5056" loading="lazy" width="1000" height="667">
-                                <div class="muro-overlay">
-                                    <p><i class="fas fa-briefcase" aria-hidden="true"></i> Oficina</p>
-                                </div>
+                                <img src="img/seccionados/Imagen de ChatGPT 24 dic 2026, 12_29_28 a.m.webp" alt="Composición panorámica dividida en tres cuadros de aluminio de 30 por 40 centímetros" loading="lazy" width="1000" height="750">
+                                <div class="muro-overlay"><p>Composición de 3 cuadros · 30 × 40 cm</p></div>
                             </div>
                             <div class="muro-item">
-                                <img src="https://img.staticdj.com/3703be0060607ed132f7543658c19254.jpg" alt="Cuadro en dormitorio" loading="lazy" width="1000" height="667">
-                                <div class="muro-overlay">
-                                    <p><i class="fas fa-bed" aria-hidden="true"></i> Dormitorio</p>
-                                </div>
+                                <img src="img/seccionados/Imagen de ChatGPT 24 dic 2026, 12_29_36 a.m.webp" alt="Detalle del sistema de anclaje trasero para instalar un cuadro en el muro" loading="lazy" width="1000" height="750">
+                                <div class="muro-overlay"><p>Detalle del sistema de anclaje</p></div>
                             </div>
                             <div class="muro-item">
-                                <img src="https://img.staticdj.com/9072e660aa3ef09dac89c14533b54c4e_820x.jpg" alt="Cuadro en cocina" loading="lazy" width="1000" height="667">
-                                <div class="muro-overlay">
-                                    <p><i class="fas fa-utensils" aria-hidden="true"></i> Cocina</p>
-                                </div>
+                                <img src="img/seccionados/Imagen de ChatGPT 24 dic 2026, 12_29_47 a.m.webp" alt="Vista lateral del espesor de un milímetro de la placa de aluminio" loading="lazy" width="1000" height="750">
+                                <div class="muro-overlay"><p>Placa de aluminio · 1 mm</p></div>
                             </div>
                         </div>
                     </div>
@@ -889,9 +860,6 @@
                         forma a tus fotografías.
                     </p>
 
-                    <a class="button primary" href="#quote-form">
-                        Solicitar cotización
-                    </a>
                 </div>
 
             </div>
@@ -1013,6 +981,6 @@
         </div>
     </footer>
 
-    <script src="sublimacion.js" defer></script>
+    <script src="index.js" defer></script>
 </body>
 </html>
