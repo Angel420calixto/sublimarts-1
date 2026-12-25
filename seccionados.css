@@ -1,0 +1,1212 @@
+/* =========================================================
+   SUBLIMARTS — ESTILOS GENERALES
+   Diseño premium, elegante y adaptable a móviles
+   ========================================================= */
+
+/* ================= VARIABLES GLOBALES ================= */
+
+:root {
+  --bg: #111214; /* Color de fondo principal */
+  --bg-soft: #191a1d; /* Fondo secundario */
+  --panel: #202124; /* Fondo de paneles y tarjetas */
+  --cream: #f3ede4; /* Color crema para textos */
+  --muted: #bcb5ab; /* Color de textos secundarios */
+  --gold: #b68a5a; /* Dorado principal de la marca */
+  --gold-light: #d7b58d; /* Dorado claro para detalles */
+  --line: rgba(243, 237, 228, .13); /* Líneas y bordes sutiles */
+  --font-body: 'Manrope', sans-serif; /* Tipografía general */
+  --font-display: 'Cormorant Garamond', serif; /* Tipografía elegante */
+  --header-h: 82px; /* Altura de la cabecera */
+}
+
+/* ================= RESETEO GENERAL ================= */
+
+* {
+  box-sizing: border-box; /* Incluye padding y bordes en las dimensiones */
+}
+
+html {
+  scroll-behavior: smooth; /* Desplazamiento suave entre secciones */
+  scroll-padding-top: 100px; /* Espacio superior al navegar por anclas */
+}
+
+body {
+  margin: 0; /* Elimina márgenes predeterminados */
+  background: var(--bg); /* Aplica el fondo principal */
+  color: var(--cream); /* Color general del texto */
+  font-family: var(--font-body); /* Aplica la tipografía general */
+  font-size: 15px; /* Tamaño base del texto */
+  line-height: 1.65; /* Separación entre líneas */
+  overflow-x: hidden; /* Evita desplazamiento horizontal */
+}
+
+body.no-scroll {
+  overflow: hidden; /* Bloquea el desplazamiento al abrir el visor */
+}
+
+a {
+  color: inherit; /* Hereda el color del elemento padre */
+  text-decoration: none; /* Elimina el subrayado */
+}
+
+button {
+  font: inherit; /* Hereda la tipografía de la página */
+}
+
+button:focus-visible,
+a:focus-visible,
+.gallery-track:focus-visible {
+  outline: 2px solid var(--gold-light); /* Indicador de enfoque */
+  outline-offset: 4px; /* Separa el indicador del elemento */
+}
+
+.skip-link {
+  position: absolute; /* Permite posicionarlo independientemente */
+  top: -60px; /* Lo mantiene oculto inicialmente */
+  left: 16px; /* Separación desde la izquierda */
+  z-index: 1000; /* Lo coloca sobre los demás elementos */
+  background: var(--gold); /* Fondo dorado */
+  color: #111; /* Texto oscuro */
+  padding: 10px 14px; /* Espaciado interior */
+}
+
+.skip-link:focus {
+  top: 12px; /* Lo muestra al recibir el enfoque */
+}
+
+/* ================= HEADER ================= */
+
+.site-header {
+  height: var(--header-h); /* Altura de la cabecera */
+  padding: 0 clamp(20px, 6vw, 92px); /* Márgenes laterales adaptables */
+  display: flex; /* Activa distribución flexible */
+  align-items: center; /* Centra verticalmente los elementos */
+  justify-content: space-between; /* Separa marca y navegación */
+  background: rgba(17, 18, 20, .94); /* Fondo oscuro semitransparente */
+  border-bottom: 1px solid var(--line); /* Línea inferior */
+  position: sticky; /* Mantiene la cabecera visible */
+  top: 0; /* La fija en la parte superior */
+  z-index: 100; /* La coloca sobre el contenido */
+  backdrop-filter: blur(16px); /* Desenfoque del fondo detrás */
+}
+
+.brand {
+  display: flex; /* Distribuye símbolo y texto */
+  align-items: center; /* Centra verticalmente */
+  gap: 11px; /* Separación entre elementos */
+  min-width: max-content; /* Evita que la marca se comprima */
+}
+
+.brand-mark {
+  width: 39px; /* Ancho del símbolo */
+  height: 39px; /* Alto del símbolo */
+  border: 1px solid var(--gold); /* Borde dorado */
+  display: grid; /* Activa cuadrícula */
+  place-items: center; /* Centra el contenido */
+  color: var(--gold-light); /* Color del símbolo */
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 21px; /* Tamaño del símbolo */
+  letter-spacing: -2px; /* Ajuste entre caracteres */
+}
+
+.brand-copy {
+  display: flex; /* Organiza los textos verticalmente */
+  flex-direction: column; /* Coloca nombre y descripción en columna */
+  line-height: 1.05; /* Reduce separación entre líneas */
+  letter-spacing: 2px; /* Espaciado de letras */
+}
+
+.brand-copy strong {
+  font-size: 12px; /* Tamaño del nombre */
+  font-weight: 800; /* Grosor del nombre */
+}
+
+.brand-copy small {
+  font-size: 8px; /* Tamaño del subtítulo */
+  color: var(--gold-light); /* Color dorado */
+  letter-spacing: 2.1px; /* Espaciado del subtítulo */
+  margin-top: 5px; /* Separación superior */
+}
+
+.main-nav {
+  display: flex; /* Distribuye los enlaces horizontalmente */
+  align-items: center; /* Centra los enlaces verticalmente */
+  gap: clamp(14px, 2.3vw, 32px); /* Espacio adaptable entre enlaces */
+}
+
+.main-nav > a {
+  font-size: 11px; /* Tamaño de los enlaces */
+  letter-spacing: .6px; /* Espaciado de letras */
+  color: #d8d2c9; /* Color de navegación */
+  transition: color .25s; /* Transición del color */
+}
+
+.main-nav > a:hover {
+  color: var(--gold-light); /* Cambia a dorado al pasar el cursor */
+}
+
+.main-nav .nav-cta {
+  border: 1px solid var(--gold); /* Borde del botón de navegación */
+  padding: 10px 18px; /* Espaciado interior */
+  color: var(--gold-light); /* Texto dorado */
+}
+
+.menu-toggle {
+  display: none; /* Oculta el botón móvil en escritorio */
+  background: none; /* Sin fondo */
+  border: 0; /* Sin borde */
+  padding: 10px; /* Área de interacción */
+  cursor: pointer; /* Cursor de interacción */
+}
+
+.menu-toggle span {
+  display: block; /* Convierte cada línea en bloque */
+  width: 24px; /* Ancho de cada línea */
+  height: 1px; /* Grosor de cada línea */
+  background: var(--cream); /* Color de las líneas */
+  margin: 6px; /* Separación vertical */
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  position: relative; /* Permite posicionar la imagen y el contenido */
+  min-height: min(690px, calc(100svh - var(--header-h))); /* Altura adaptable */
+  display: flex; /* Activa distribución flexible */
+  align-items: center; /* Centra el contenido verticalmente */
+  overflow: hidden; /* Oculta excedentes de imagen */
+  background: #151619; /* Fondo de respaldo */
+}
+
+/* IMAGEN PRINCIPAL DEL HERO */
+
+.hero-image {
+  position: absolute; /* Coloca la imagen detrás del contenido */
+  inset: 0; /* Ocupa los cuatro lados del Hero */
+  display: block; /* Elimina espacios de elemento en línea */
+  width: 100%; /* Ocupa todo el ancho */
+  height: 100%; /* Ocupa toda la altura */
+  object-fit: cover; /* Rellena el área sin deformar la imagen */
+  object-position: center 43%; /* Ajusta el encuadre vertical */
+  opacity: 1; /* Imagen completamente visible, sin transparencia */
+  filter: none; /* Elimina filtros que oscurecen o alteran colores */
+}
+
+/* ELIMINACIÓN TOTAL DE SOMBRAS DEL HERO */
+
+.hero-shade {
+  display: none !important; /* Desactiva por completo la capa de sombra */
+}
+
+/* CONTENIDO DEL HERO */
+
+.hero-content {
+  position: relative; /* Mantiene el contenido sobre la fotografía */
+  z-index: 1; /* Coloca el contenido delante de la imagen */
+  width: min(760px, 82%); /* Ancho máximo adaptable */
+  margin-left: clamp(24px, 10vw, 150px); /* Separación desde la izquierda */
+  padding: 85px 0 110px; /* Espaciado vertical */
+}
+
+.eyebrow {
+  font-size: 9px; /* Tamaño de texto pequeño */
+  letter-spacing: 2.6px; /* Espaciado entre caracteres */
+  color: var(--gold-light); /* Color dorado */
+  font-weight: 700; /* Grosor de letra */
+  margin: 0 0 18px; /* Separación inferior */
+}
+
+.hero .eyebrow {
+  display: flex; /* Distribuye texto y línea */
+  align-items: center; /* Centra verticalmente */
+  gap: 12px; /* Separación entre elementos */
+}
+
+.hero .eyebrow span {
+  width: 26px; /* Ancho de la línea decorativa */
+  height: 1px; /* Grosor de la línea */
+  background: var(--gold); /* Color dorado */
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0; /* Elimina margen superior predeterminado */
+}
+
+h1,
+h2 {
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-weight: 500; /* Grosor medio */
+  line-height: .98; /* Altura compacta */
+  letter-spacing: -1.2px; /* Ajuste entre caracteres */
+}
+
+h1 {
+  font-size: clamp(58px, 8vw, 112px); /* Tamaño adaptable del título */
+  margin: 0 0 22px; /* Separación inferior */
+}
+
+h1 em,
+h2 em {
+  font-weight: 500; /* Mantiene el grosor */
+  color: var(--gold-light); /* Resalta el texto en dorado */
+}
+
+.hero-text {
+  max-width: 490px; /* Ancho máximo del párrafo */
+  color: #d0c9c0; /* Color del texto */
+  font-size: 14px; /* Tamaño del párrafo */
+  line-height: 1.9; /* Separación entre líneas */
+}
+
+.hero-actions {
+  display: flex; /* Distribuye los botones horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  gap: 28px; /* Separación entre botones */
+  margin-top: 34px; /* Separación respecto al texto */
+}
+
+.button {
+  display: inline-flex; /* Permite alinear contenido del botón */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  gap: 24px; /* Separación interior */
+  min-height: 48px; /* Altura mínima */
+  padding: 0 21px; /* Espaciado lateral */
+  font-size: 10px; /* Tamaño de letra */
+  letter-spacing: 1px; /* Espaciado entre letras */
+  text-transform: uppercase; /* Convierte texto a mayúsculas */
+  font-weight: 800; /* Grosor de letra */
+  transition: transform .25s, background .25s, border-color .25s; /* Animación */
+}
+
+.button:hover {
+  transform: translateY(-3px); /* Eleva el botón al pasar el cursor */
+}
+
+.button-gold {
+  background: var(--gold); /* Fondo dorado */
+  color: #171513; /* Texto oscuro */
+  border: 1px solid var(--gold); /* Borde dorado */
+}
+
+.button-gold:hover {
+  background: var(--gold-light); /* Aclara el botón al pasar el cursor */
+}
+
+.button-outline {
+  border: 1px solid rgba(215, 181, 141, .65); /* Borde dorado transparente */
+  color: var(--gold-light); /* Texto dorado */
+}
+
+.button-outline:hover {
+  background: rgba(182, 138, 90, .12); /* Fondo dorado tenue */
+}
+
+.text-link {
+  font-size: 11px; /* Tamaño del enlace */
+  color: var(--cream); /* Color crema */
+}
+
+.text-link span {
+  color: var(--gold-light); /* Color del símbolo */
+  margin-left: 8px; /* Separación del símbolo */
+}
+
+.hero-note {
+  display: flex; /* Distribuye texto y línea */
+  align-items: center; /* Centra verticalmente */
+  gap: 12px; /* Separación */
+  margin-top: 70px; /* Separación superior */
+  color: #aaa39a; /* Color secundario */
+  font-size: 8px; /* Tamaño pequeño */
+  letter-spacing: 2.2px; /* Espaciado */
+}
+
+.note-line {
+  height: 1px; /* Grosor de línea */
+  width: 38px; /* Ancho de línea */
+  background: var(--gold); /* Color dorado */
+}
+
+.hero-bottom {
+  position: absolute; /* Fija el elemento dentro del Hero */
+  bottom: 0; /* Lo coloca abajo */
+  left: 0; /* Alinea a la izquierda */
+  right: 0; /* Alinea a la derecha */
+  display: flex; /* Distribución flexible */
+  justify-content: space-between; /* Separa los extremos */
+  padding: 18px clamp(24px, 6vw, 92px); /* Espaciado adaptable */
+  border-top: 1px solid rgba(255, 255, 255, .14); /* Borde superior */
+  font-size: 8px; /* Tamaño del texto */
+  letter-spacing: 2px; /* Espaciado de letras */
+  color: #c7bfb4; /* Color del texto */
+}
+
+/* ================= CONTENEDORES ================= */
+
+.section-wrap {
+  width: min(1320px, calc(100% - 2 * clamp(22px, 6vw, 90px))); /* Ancho adaptable */
+  margin-inline: auto; /* Centra el contenedor */
+}
+
+/* ================= CÓMO ENCARGAR ================= */
+
+.order-section {
+  padding-top: 104px; /* Espacio superior */
+  padding-bottom: 98px; /* Espacio inferior */
+}
+
+.section-heading {
+  text-align: center; /* Centra el encabezado */
+  max-width: 690px; /* Limita el ancho */
+  margin: 0 auto 48px; /* Centra y separa de las tarjetas */
+}
+
+.section-heading h2,
+.collection-intro h2,
+.gallery-heading h2,
+.feature-inner h2 {
+  font-size: clamp(42px, 5.2vw, 68px); /* Tamaño adaptable de títulos */
+  margin: 0 0 15px; /* Separación inferior */
+}
+
+.section-heading > p:last-child,
+.collection-intro-inner > p:last-child {
+  font-size: 12px; /* Tamaño de descripción */
+  color: var(--muted); /* Color secundario */
+}
+
+.steps-grid {
+  display: grid; /* Activa cuadrícula */
+  grid-template-columns: repeat(4, 1fr); /* Cuatro columnas */
+  gap: 13px; /* Separación entre tarjetas */
+}
+
+.step-card {
+  position: relative; /* Referencia para número y elementos */
+  min-height: 235px; /* Altura mínima */
+  padding: 27px 24px 24px; /* Espaciado interior */
+  background: linear-gradient(145deg, #1d1e21, #17181a); /* Fondo degradado */
+  border: 1px solid var(--line); /* Borde sutil */
+  transition: transform .3s, border-color .3s; /* Animaciones */
+}
+
+.step-card:hover {
+  transform: translateY(-6px); /* Eleva la tarjeta */
+  border-color: rgba(182, 138, 90, .5); /* Resalta el borde */
+}
+
+.step-number {
+  position: absolute; /* Posición independiente */
+  right: 20px; /* Distancia derecha */
+  top: 19px; /* Distancia superior */
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 22px; /* Tamaño del número */
+  color: rgba(215, 181, 141, .65); /* Color dorado tenue */
+}
+
+.step-icon {
+  width: 38px; /* Ancho del icono */
+  height: 38px; /* Alto del icono */
+  display: grid; /* Activa cuadrícula */
+  place-items: center; /* Centra el icono */
+  border: 1px solid rgba(182, 138, 90, .55); /* Borde dorado */
+  color: var(--gold-light); /* Color del icono */
+  font-size: 19px; /* Tamaño del icono */
+  margin-bottom: 22px; /* Separación inferior */
+}
+
+.step-card h3 {
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 25px; /* Tamaño del título */
+  font-weight: 600; /* Grosor del título */
+  margin-bottom: 9px; /* Separación inferior */
+}
+
+.step-card p {
+  font-size: 11px; /* Tamaño del texto */
+  line-height: 1.8; /* Altura de línea */
+  color: var(--muted); /* Color secundario */
+  margin: 0; /* Elimina margen */
+}
+
+.order-bottom {
+  margin-top: 25px; /* Separación superior */
+  padding: 20px 23px; /* Espaciado interior */
+  border: 1px solid var(--line); /* Borde sutil */
+  display: flex; /* Distribución flexible */
+  align-items: center; /* Centra verticalmente */
+  justify-content: space-between; /* Separa elementos */
+}
+
+.order-bottom > span {
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 24px; /* Tamaño del texto */
+}
+
+/* ================= INTRO GALERÍA ================= */
+
+.collection-intro {
+  background: #191a1d; /* Fondo de introducción */
+  border-top: 1px solid var(--line); /* Borde superior */
+  border-bottom: 1px solid var(--line); /* Borde inferior */
+  padding: 75px 0; /* Espaciado vertical */
+}
+
+.collection-intro-inner {
+  text-align: center; /* Centra el contenido */
+}
+
+.collection-intro h2 {
+  margin-bottom: 12px; /* Separación inferior */
+}
+
+/* ================= GALERÍAS ================= */
+
+.gallery-section {
+  padding-top: 83px; /* Espacio superior */
+  padding-bottom: 18px; /* Espacio inferior */
+}
+
+.gallery-heading {
+  display: flex; /* Distribución horizontal */
+  align-items: flex-end; /* Alinea elementos abajo */
+  justify-content: space-between; /* Separa encabezado y controles */
+  margin-bottom: 25px; /* Separación de la galería */
+}
+
+.gallery-heading h2 {
+  margin: 0 0 9px; /* Separación inferior */
+}
+
+.gallery-heading > div:first-child > p:last-child {
+  color: var(--muted); /* Color de descripción */
+  font-size: 12px; /* Tamaño de descripción */
+  margin: 0; /* Elimina margen */
+}
+
+.gallery-controls {
+  display: flex; /* Distribuye flechas */
+  gap: 8px; /* Separación entre flechas */
+  padding-bottom: 6px; /* Ajuste vertical */
+}
+
+.gallery-arrow {
+  width: 43px; /* Ancho de flecha */
+  height: 43px; /* Alto de flecha */
+  border: 1px solid rgba(215, 181, 141, .55); /* Borde dorado */
+  background: transparent; /* Fondo transparente */
+  color: var(--gold-light); /* Color de flecha */
+  font-size: 22px; /* Tamaño de símbolo */
+  cursor: pointer; /* Cursor interactivo */
+  transition: background .2s, color .2s; /* Transición */
+}
+
+.gallery-arrow:hover {
+  background: var(--gold); /* Fondo dorado al pasar cursor */
+  color: #111; /* Símbolo oscuro */
+}
+
+.gallery-track {
+  display: flex; /* Organiza imágenes horizontalmente */
+  gap: 17px; /* Separación entre imágenes */
+  overflow-x: auto; /* Permite desplazamiento horizontal */
+  overflow-y: hidden; /* Evita desplazamiento vertical */
+  scroll-snap-type: x mandatory; /* Ajusta posición al desplazarse */
+  scroll-behavior: smooth; /* Movimiento suave */
+  padding: 5px 2px 20px; /* Espaciado interior */
+  scrollbar-width: thin; /* Barra delgada en Firefox */
+  scrollbar-color: var(--gold) #28292b; /* Colores de barra */
+  -webkit-overflow-scrolling: touch; /* Desplazamiento fluido en móviles */
+  overscroll-behavior-inline: contain; /* Limita el rebote horizontal */
+}
+
+.gallery-track::-webkit-scrollbar {
+  height: 5px; /* Altura de la barra */
+}
+
+.gallery-track::-webkit-scrollbar-track {
+  background: #28292b; /* Fondo de barra */
+}
+
+.gallery-track::-webkit-scrollbar-thumb {
+  background: var(--gold); /* Color del indicador */
+}
+
+.art-card {
+  position: relative; /* Referencia para el texto superpuesto */
+  flex: 0 0 clamp(265px, 32vw, 420px); /* Ancho adaptable de tarjeta */
+  height: clamp(230px, 29vw, 350px); /* Altura adaptable */
+  padding: 0; /* Elimina espaciado interior */
+  border: 1px solid rgba(255, 255, 255, .13); /* Borde sutil */
+  background: #202124; /* Fondo de tarjeta */
+  overflow: hidden; /* Oculta excedentes */
+  text-align: left; /* Alineación del texto */
+  cursor: zoom-in; /* Indica ampliación */
+  scroll-snap-align: start; /* Ajuste al inicio de cada tarjeta */
+}
+
+.art-card img {
+  display: block; /* Elimina espacios en línea */
+  width: 100%; /* Ocupa todo el ancho */
+  height: 100%; /* Ocupa toda la altura */
+  object-fit: contain; /* Muestra imagen completa */
+  object-position: center; /* Centra la imagen */
+  background: #17181a; /* Fondo de imagen */
+  transition: transform .65s cubic-bezier(.2, .7, .2, 1), filter .4s; /* Animación */
+}
+
+.art-card:hover img {
+  transform: scale(1.055); /* Amplía la imagen al pasar el cursor */
+  filter: brightness(.78); /* Oscurece ligeramente al pasar el cursor */
+}
+
+.card-caption {
+  position: absolute; /* Superpone el texto a la imagen */
+  inset: auto 0 0; /* Lo coloca abajo y ocupa todo el ancho */
+  padding: 36px 18px 16px; /* Espaciado interior */
+  display: flex; /* Distribuye título y detalle */
+  align-items: flex-end; /* Alinea elementos abajo */
+  justify-content: space-between; /* Separa elementos */
+  gap: 12px; /* Separación */
+  background: linear-gradient(0deg, rgba(8, 9, 10, .94), transparent); /* Degradado para legibilidad */
+  color: #fff; /* Texto blanco */
+}
+
+.card-caption strong {
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 22px; /* Tamaño del título */
+  font-weight: 600; /* Grosor */
+}
+
+.card-caption small {
+  font-size: 9px; /* Tamaño de detalle */
+  color: var(--gold-light); /* Color dorado */
+  white-space: nowrap; /* Evita saltos de línea */
+  letter-spacing: .5px; /* Espaciado */
+}
+
+.card-caption small b {
+  font-size: 15px; /* Tamaño del símbolo */
+  margin-left: 4px; /* Separación */
+}
+
+.track-hint {
+  display: flex; /* Distribuye texto y línea */
+  align-items: center; /* Centra verticalmente */
+  gap: 13px; /* Separación */
+  color: #827d76; /* Color secundario */
+  font-size: 8px; /* Tamaño pequeño */
+  letter-spacing: 1.7px; /* Espaciado */
+  margin: 0 2px; /* Margen lateral */
+}
+
+.hint-line {
+  width: 48px; /* Ancho de línea */
+  height: 1px; /* Grosor */
+  background: var(--gold); /* Color dorado */
+  opacity: .65; /* Transparencia */
+}
+
+/* ================= BANNER FINAL ================= */
+
+.feature-band {
+  margin-top: 95px; /* Separación superior */
+  background: linear-gradient(110deg, #1e1d1b, #151618 70%); /* Fondo degradado */
+  border-top: 1px solid rgba(182, 138, 90, .28); /* Borde superior */
+  border-bottom: 1px solid rgba(182, 138, 90, .28); /* Borde inferior */
+}
+
+.feature-inner {
+  min-height: 270px; /* Altura mínima */
+  display: grid; /* Activa cuadrícula */
+  grid-template-columns: 1.1fr 1fr auto; /* Distribución de columnas */
+  align-items: center; /* Centra verticalmente */
+  gap: 40px; /* Separación entre columnas */
+  padding-block: 45px; /* Espaciado vertical */
+}
+
+.feature-inner h2 {
+  font-size: clamp(38px, 4.3vw, 57px); /* Tamaño adaptable */
+  margin: 0; /* Elimina margen */
+}
+
+.feature-inner > p {
+  max-width: 390px; /* Ancho máximo */
+  font-size: 12px; /* Tamaño del texto */
+  color: var(--muted); /* Color secundario */
+  line-height: 1.9; /* Altura de línea */
+  margin: 0; /* Elimina margen */
+}
+
+/* ================= FOOTER ================= */
+
+.site-footer {
+  min-height: 180px; /* Altura mínima */
+  padding: 38px clamp(22px, 6vw, 90px); /* Espaciado adaptable */
+  display: flex; /* Distribución flexible */
+  align-items: center; /* Centra verticalmente */
+  justify-content: space-between; /* Distribuye elementos */
+  gap: 25px; /* Separación */
+  flex-wrap: wrap; /* Permite saltos de línea */
+  background: #0d0e0f; /* Fondo oscuro */
+}
+
+.site-footer > p {
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 22px; /* Tamaño */
+  color: #c8c0b6; /* Color del texto */
+  margin: 0; /* Elimina margen */
+}
+
+.site-footer > a:not(.brand) {
+  font-size: 11px; /* Tamaño de enlaces */
+  color: var(--gold-light); /* Color dorado */
+}
+
+.site-footer > small {
+  width: 100%; /* Ocupa toda la fila */
+  padding-top: 18px; /* Separación superior */
+  border-top: 1px solid var(--line); /* Línea divisoria */
+  font-size: 9px; /* Tamaño pequeño */
+  color: #77736d; /* Color secundario */
+}
+
+/* ================= WHATSAPP ================= */
+
+.whatsapp-float {
+  position: fixed; /* Mantiene el botón fijo en pantalla */
+  right: 22px; /* Distancia derecha */
+  bottom: 22px; /* Distancia inferior */
+  z-index: 80; /* Se coloca sobre el contenido */
+  display: flex; /* Distribución flexible */
+  align-items: center; /* Centra verticalmente */
+  gap: 9px; /* Separación entre icono y texto */
+  padding: 12px 17px; /* Espaciado interior */
+  border-radius: 30px; /* Bordes redondeados */
+  background: #b68a5a; /* Fondo dorado */
+  color: #171513; /* Texto oscuro */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35); /* Sombra del botón */
+  font-size: 11px; /* Tamaño del texto */
+  letter-spacing: .3px; /* Espaciado */
+}
+
+.whatsapp-float span {
+  font-size: 17px; /* Tamaño del icono */
+}
+
+/* ================= VISOR / LIGHTBOX ================= */
+
+.lightbox {
+  position: fixed; /* Ocupa posición fija */
+  inset: 0; /* Ocupa toda la pantalla */
+  z-index: 300; /* Se coloca encima de todo */
+  background: rgba(5, 6, 7, .96); /* Fondo oscuro del visor */
+  display: none; /* Oculto inicialmente */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+  padding: 70px 70px 92px; /* Espaciado interior */
+}
+
+.lightbox.is-open {
+  display: flex; /* Muestra el visor al abrirse */
+  animation: fade-in .22s ease; /* Animación de aparición */
+}
+
+.lightbox-figure {
+  margin: 0; /* Elimina margen */
+  max-width: min(1100px, 88vw); /* Ancho máximo adaptable */
+  max-height: calc(100svh - 170px); /* Altura máxima */
+  display: flex; /* Distribución flexible */
+  flex-direction: column; /* Coloca imagen y descripción en columna */
+  align-items: center; /* Centra los elementos */
+  gap: 12px; /* Separación */
+}
+
+.lightbox-figure img {
+  display: block; /* Elimina espacios en línea */
+  max-width: 100%; /* No supera el contenedor */
+  max-height: calc(100svh - 205px); /* Limita altura */
+  width: auto; /* Conserva ancho proporcional */
+  height: auto; /* Conserva alto proporcional */
+  object-fit: contain; /* Muestra imagen completa */
+  box-shadow: 0 12px 60px rgba(0, 0, 0, .5); /* Sombra de imagen dentro del visor */
+}
+
+.lightbox-figure figcaption {
+  font-family: var(--font-display); /* Tipografía elegante */
+  font-size: 23px; /* Tamaño de descripción */
+  color: var(--cream); /* Color crema */
+}
+
+.lightbox-close {
+  position: absolute; /* Posición independiente */
+  top: 18px; /* Distancia superior */
+  right: 28px; /* Distancia derecha */
+  background: none; /* Sin fondo */
+  border: 0; /* Sin borde */
+  color: #fff; /* Color blanco */
+  font-size: 42px; /* Tamaño del símbolo */
+  cursor: pointer; /* Cursor interactivo */
+  line-height: 1; /* Altura compacta */
+}
+
+.lightbox-nav {
+  position: absolute; /* Posición independiente */
+  top: 50%; /* Centrado vertical */
+  transform: translateY(-50%); /* Ajuste del centro */
+  width: 46px; /* Ancho del control */
+  height: 56px; /* Alto del control */
+  background: rgba(255, 255, 255, .08); /* Fondo transparente */
+  border: 1px solid rgba(255, 255, 255, .2); /* Borde tenue */
+  color: #fff; /* Color de flecha */
+  font-size: 35px; /* Tamaño de flecha */
+  cursor: pointer; /* Cursor interactivo */
+}
+
+.lightbox-prev {
+  left: 18px; /* Posición de flecha anterior */
+}
+
+.lightbox-next {
+  right: 18px; /* Posición de flecha siguiente */
+}
+
+.lightbox-bottom {
+  position: absolute; /* Posición independiente */
+  bottom: 20px; /* Distancia inferior */
+  left: 0; /* Alineación izquierda */
+  right: 0; /* Alineación derecha */
+  display: flex; /* Distribución horizontal */
+  justify-content: center; /* Centra contenido */
+  align-items: center; /* Centra verticalmente */
+  gap: 25px; /* Separación */
+}
+
+.lightbox-counter {
+  font-size: 10px; /* Tamaño del contador */
+  letter-spacing: 1.5px; /* Espaciado */
+  color: #aaa; /* Color gris */
+}
+
+.lightbox-quote {
+  min-height: 40px; /* Altura mínima del botón */
+}
+
+/* ================= ANIMACIONES ================= */
+
+.reveal {
+  opacity: 0; /* Oculta inicialmente el elemento */
+  transform: translateY(22px); /* Desplaza hacia abajo */
+  transition: opacity .65s ease, transform .65s ease; /* Animación de entrada */
+}
+
+.reveal.is-visible {
+  opacity: 1; /* Hace visible el elemento */
+  transform: translateY(0); /* Devuelve a su posición original */
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0; /* Inicio transparente */
+  }
+
+  to {
+    opacity: 1; /* Final visible */
+  }
+}
+
+/* ================= TABLETS ================= */
+
+@media (max-width: 1000px) {
+
+  .main-nav {
+    gap: 14px; /* Reduce separación entre enlaces */
+  }
+
+  .main-nav > a {
+    font-size: 10px; /* Reduce tamaño de navegación */
+  }
+
+  .feature-inner {
+    grid-template-columns: 1fr 1fr; /* Cambia a dos columnas */
+  }
+
+  .feature-inner .button {
+    grid-column: 1 / -1; /* Ocupa toda la fila */
+    justify-self: start; /* Alinea botón a la izquierda */
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas de tarjetas */
+  }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 760px) {
+
+  :root {
+    --header-h: 70px; /* Reduce altura de cabecera */
+  }
+
+  .site-header {
+    padding-inline: 20px; /* Reduce márgenes laterales */
+  }
+
+  .menu-toggle {
+    display: block; /* Muestra el botón hamburguesa */
+    z-index: 2; /* Lo coloca encima del menú */
+  }
+
+  .main-nav {
+    position: absolute; /* Posiciona el menú debajo de la cabecera */
+    top: calc(100% + 1px); /* Lo coloca inmediatamente debajo */
+    left: 0; /* Extiende hasta la izquierda */
+    right: 0; /* Extiende hasta la derecha */
+    display: flex; /* Distribución flexible */
+    flex-direction: column; /* Enlaces en columna */
+    align-items: stretch; /* Ocupan el ancho disponible */
+    gap: 0; /* Elimina separación adicional */
+    padding: 8px 20px 20px; /* Espaciado interior */
+    background: rgba(17, 18, 20, .98); /* Fondo del menú */
+    border-bottom: 1px solid var(--line); /* Borde inferior */
+    opacity: 0; /* Oculto inicialmente */
+    visibility: hidden; /* Impide interacción cuando está cerrado */
+    transform: translateY(-8px); /* Desplazamiento inicial */
+    transition: opacity .22s, transform .22s, visibility .22s; /* Animación */
+  }
+
+  .main-nav.is-open {
+    opacity: 1; /* Hace visible el menú */
+    visibility: visible; /* Permite interacción */
+    transform: translateY(0); /* Devuelve a su posición */
+  }
+
+  .main-nav > a {
+    padding: 13px 3px; /* Espaciado de enlaces */
+    border-bottom: 1px solid rgba(255, 255, 255, .07); /* Separadores */
+    font-size: 11px; /* Tamaño de texto */
+  }
+
+  .main-nav .nav-cta {
+    margin-top: 12px; /* Separación superior */
+    text-align: center; /* Centra texto */
+    border: 1px solid var(--gold); /* Borde dorado */
+    padding: 12px; /* Espaciado */
+  }
+
+  /* HERO EN MÓVILES */
+
+  .hero {
+    min-height: 660px; /* Altura mínima */
+    min-height: calc(88svh - var(--header-h)); /* Altura adaptable a pantalla */
+    align-items: center; /* Centra contenido */
+  }
+
+  .hero-image {
+    object-position: 52% center; /* Ajusta encuadre en móviles */
+    opacity: 1; /* Mantiene imagen completamente visible */
+    filter: none; /* Sin filtros */
+  }
+
+  .hero-shade {
+    display: none !important; /* Elimina definitivamente cualquier sombra móvil */
+  }
+
+  .hero-content {
+    width: auto; /* Ancho automático */
+    margin: 0 24px; /* Márgenes laterales */
+    padding: 75px 0 105px; /* Espaciado vertical */
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 15vw, 82px); /* Título adaptable */
+  }
+
+  .hero-text {
+    font-size: 12px; /* Texto más pequeño */
+    max-width: 430px; /* Ancho máximo */
+  }
+
+  .hero-actions {
+    gap: 18px; /* Reduce separación entre botones */
+    flex-wrap: wrap; /* Permite saltos de línea */
+  }
+
+  .hero-note {
+    margin-top: 50px; /* Reduce separación superior */
+  }
+
+  .hero-bottom {
+    font-size: 7px; /* Reduce tamaño del texto */
+    padding: 15px 22px; /* Reduce espaciado */
+  }
+
+  /* SECCIÓN DE PEDIDOS */
+
+  .order-section {
+    padding-top: 72px; /* Reduce espacio superior */
+    padding-bottom: 68px; /* Reduce espacio inferior */
+  }
+
+  .section-heading {
+    margin-bottom: 30px; /* Reduce separación */
+  }
+
+  .section-heading h2,
+  .collection-intro h2 {
+    font-size: 48px; /* Tamaño móvil de títulos */
+  }
+
+  .section-heading > p:last-child {
+    font-size: 11px; /* Reduce texto descriptivo */
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr 1fr; /* Dos columnas */
+    gap: 9px; /* Reduce separación */
+  }
+
+  .step-card {
+    min-height: 225px; /* Altura de tarjetas */
+    padding: 20px 16px; /* Reduce espaciado */
+  }
+
+  .step-icon {
+    margin-bottom: 17px; /* Reduce separación inferior */
+  }
+
+  .step-card h3 {
+    font-size: 22px; /* Reduce título */
+  }
+
+  .step-card p {
+    font-size: 10px; /* Reduce descripción */
+  }
+
+  .order-bottom {
+    align-items: flex-start; /* Alinea al inicio */
+    flex-direction: column; /* Apila elementos */
+    gap: 15px; /* Separación vertical */
+    padding: 18px; /* Espaciado interior */
+  }
+
+  .order-bottom > span {
+    font-size: 22px; /* Reduce texto */
+  }
+
+  /* INTRODUCCIÓN DE GALERÍA */
+
+  .collection-intro {
+    padding: 58px 0; /* Reduce espaciado vertical */
+  }
+
+  /* GALERÍAS MÓVILES */
+
+  .gallery-section {
+    padding-top: 62px; /* Reduce espacio superior */
+  }
+
+  .gallery-heading {
+    align-items: flex-end; /* Alinea encabezado y controles */
+  }
+
+  .gallery-heading h2 {
+    font-size: 48px; /* Tamaño del título */
+  }
+
+  .gallery-heading > div:first-child > p:last-child {
+    max-width: 280px; /* Limita descripción */
+    font-size: 11px; /* Reduce texto */
+  }
+
+  .gallery-controls {
+    gap: 5px; /* Reduce separación de flechas */
+  }
+
+  .gallery-arrow {
+    width: 36px; /* Reduce ancho de flechas */
+    height: 36px; /* Reduce alto de flechas */
+    font-size: 19px; /* Reduce símbolo */
+  }
+
+  .gallery-track {
+    gap: 12px; /* Reduce separación entre imágenes */
+    padding-bottom: 15px; /* Ajusta espacio inferior */
+  }
+
+  .art-card {
+    flex-basis: min(78vw, 350px); /* Ancho de tarjetas móvil */
+    height: clamp(240px, 72vw, 330px); /* Altura adaptable */
+  }
+
+  .card-caption strong {
+    font-size: 20px; /* Reduce título de tarjeta */
+  }
+
+  .track-hint {
+    font-size: 7px; /* Reduce texto de indicación */
+  }
+
+  /* BANNER FINAL */
+
+  .feature-band {
+    margin-top: 70px; /* Reduce separación superior */
+  }
+
+  .feature-inner {
+    grid-template-columns: 1fr; /* Una columna */
+    gap: 18px; /* Separación vertical */
+    padding-block: 42px; /* Espaciado vertical */
+  }
+
+  .feature-inner h2 {
+    font-size: 48px; /* Tamaño móvil */
+  }
+
+  .feature-inner > p {
+    font-size: 11px; /* Reduce texto */
+  }
+
+  .feature-inner .button {
+    grid-column: auto; /* Restablece posición */
+  }
+
+  /* FOOTER MÓVIL */
+
+  .site-footer {
+    justify-content: flex-start; /* Alinea elementos al inicio */
+    gap: 15px; /* Separación */
+    padding-block: 32px; /* Espaciado vertical */
+  }
+
+  .site-footer > p {
+    width: 100%; /* Ocupa toda la fila */
+    font-size: 20px; /* Tamaño del texto */
+  }
+
+  .site-footer > a:not(.brand) {
+    font-size: 10px; /* Reduce enlaces */
+  }
+
+  /* WHATSAPP MÓVIL */
+
+  .whatsapp-float {
+    right: 13px; /* Reduce distancia derecha */
+    bottom: 13px; /* Reduce distancia inferior */
+    padding: 11px 14px; /* Reduce espaciado */
+  }
+
+  /* VISOR MÓVIL */
+
+  .lightbox {
+    padding: 65px 12px 100px; /* Ajusta espacio disponible */
+  }
+
+  .lightbox-figure {
+    max-width: 96vw; /* Aprovecha el ancho de pantalla */
+    max-height: calc(100svh - 180px); /* Limita altura */
+  }
+
+  .lightbox-figure img {
+    max-width: 96vw; /* Ancho máximo */
+    max-height: calc(100svh - 225px); /* Altura máxima */
+  }
+
+  .lightbox-prev {
+    left: 7px; /* Acerca flecha anterior */
+  }
+
+  .lightbox-next {
+    right: 7px; /* Acerca flecha siguiente */
+  }
+
+  .lightbox-nav {
+    width: 34px; /* Reduce ancho de flechas */
+    height: 45px; /* Reduce altura */
+    font-size: 28px; /* Reduce símbolo */
+    background: rgba(0, 0, 0, .5); /* Fondo de controles */
+  }
+
+  .lightbox-close {
+    right: 14px; /* Posición derecha */
+    top: 12px; /* Posición superior */
+  }
+
+  .lightbox-bottom {
+    bottom: 14px; /* Posición inferior */
+    gap: 12px; /* Reduce separación */
+  }
+
+  .lightbox-quote {
+    font-size: 8px; /* Reduce texto del botón */
+    padding-inline: 13px; /* Ajusta espaciado */
+    min-height: 38px; /* Altura mínima */
+  }
+
+}
+
+/* ================= MOBILE PEQUEÑO ================= */
+
+@media (max-width: 420px) {
+
+  .steps-grid {
+    grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+  }
+
+  .step-card {
+    min-height: 0; /* Altura según contenido */
+  }
+
+  .gallery-heading {
+    align-items: flex-start; /* Alinea encabezado arriba */
+  }
+
+  .gallery-heading h2 {
+    font-size: 42px; /* Reduce título */
+  }
+
+  .gallery-controls {
+    padding-top: 33px; /* Ajusta posición de controles */
+  }
+
+  .art-card {
+    flex-basis: 84vw; /* Ancho de tarjeta en móviles pequeños */
+  }
+
+  .hero-actions .button {
+    min-height: 45px; /* Reduce altura de botones */
+  }
+
+  .hero-actions {
+    align-items: flex-start; /* Alinea botones a la izquierda */
+    flex-direction: column; /* Coloca botones en columna */
+    gap: 17px; /* Separación vertical */
+  }
+
+}
+
+/* ================= MOVIMIENTO REDUCIDO ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important; /* Desactiva desplazamiento animado */
+    animation-duration: .01ms !important; /* Reduce duración de animaciones */
+    animation-iteration-count: 1 !important; /* Evita repeticiones */
+    transition-duration: .01ms !important; /* Reduce transiciones */
+  }
+
+  .reveal {
+    opacity: 1; /* Muestra elementos sin animación */
+    transform: none; /* Elimina desplazamiento */
+  }
+
+}
