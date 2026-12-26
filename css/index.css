@@ -5581,3 +5581,799 @@ img,
     content: none !important; /* Desactiva por completo el pseudo-elemento oscurecedor. */
     display: none !important; /* Evita que vuelva a cubrir la fotografía. */
 }
+
+
+
+/* ============================================================
+   SUBLIMARTS — ACTUALIZACIÓN INDEX
+   Menú controlado por clic, galerías en modal y pedido WhatsApp
+   ============================================================ */
+
+/* El submenú permanece cerrado hasta que el usuario lo solicita. */
+.submenu[hidden] {
+    display: none !important;
+}
+.submenu:not([hidden]) {
+    display: block !important;
+}
+@media (min-width: 901px) {
+    .submenu:not([hidden]) {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        z-index: 60000;
+        width: 265px;
+        max-height: min(70vh, 600px);
+        overflow-y: auto;
+        padding: 9px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #191a1d;
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%);
+    }
+}
+
+/* Sección "cómo pedir". */
+.seccion-como-pedir {
+    margin: 12px;
+    padding: clamp(42px, 6vw, 78px) clamp(18px, 4vw, 60px);
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, #191a1d, #141518);
+    text-align: center;
+}
+.como-pedir-intro {
+    max-width: 760px;
+    margin: 0 auto 34px;
+}
+.como-pedir-intro h2 {
+    margin: 8px 0 14px;
+    font-size: clamp(34px, 4vw, 56px);
+    line-height: 1;
+}
+.como-pedir-intro p,
+.como-pedir-paso p,
+.como-pedir-entrega p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+.como-pedir-pasos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto 24px;
+}
+.como-pedir-paso {
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.025);
+    text-align: left;
+}
+.como-pedir-paso > span {
+    color: var(--sand);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+}
+.como-pedir-paso h3 {
+    margin: 10px 0 6px;
+    font-size: 24px;
+}
+.como-pedir-entrega {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 850px;
+    margin: 0 auto 24px;
+    padding: 15px 20px;
+    border: 1px solid rgba(182,138,90,.45);
+    background: rgba(182,138,90,.08);
+    text-align: left;
+}
+.como-pedir-entrega i {
+    flex: 0 0 auto;
+    color: var(--sand);
+    font-size: 24px;
+}
+.como-pedir-entrega p { margin: 0; }
+.seccion-como-pedir > .contenedor-seccion > .boton-banner {
+    margin-inline: auto;
+}
+
+/* Servicios: imagen arriba y contenido centrado, sin columnas laterales. */
+.servicios-fotografia-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 18px;
+}
+.servicio-fotografia-card {
+    display: flex !important;
+    min-height: 0 !important;
+    flex-direction: column;
+    text-align: center;
+}
+.servicio-fotografia-imagen {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: clamp(190px, 22vw, 280px);
+    overflow: hidden;
+}
+.servicio-fotografia-imagen::after { display: none !important; }
+.servicio-fotografia-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.servicio-fotografia-contenido {
+    display: flex;
+    min-height: 0 !important;
+    flex: 1;
+    align-items: center;
+    justify-content: center !important;
+    padding: 24px !important;
+    text-align: center;
+}
+.servicio-numero { margin: 0 0 10px !important; }
+.servicio-fotografia-contenido h3 { margin: 0 0 10px; }
+.servicio-fotografia-contenido p { margin: 0 0 16px; }
+.servicio-ver-mas { align-self: center !important; }
+
+/* Botón flotante de WhatsApp. */
+button.whatsapp-button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Modales generales. */
+.pedido-modal,
+.imagen-modal {
+    width: min(900px, calc(100% - 28px));
+    max-width: 900px;
+    max-height: min(92dvh, 900px);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(243,237,228,.2);
+    background: #191a1d;
+    color: var(--cream);
+}
+.pedido-modal::backdrop,
+.imagen-modal::backdrop {
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(7px);
+}
+.pedido-formulario {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    padding: clamp(24px, 5vw, 42px);
+}
+.pedido-formulario h2,
+.imagen-modal-info h2 {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+}
+.pedido-intro {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.pedido-formulario label {
+    margin-top: 5px;
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 700;
+}
+.pedido-formulario select,
+.pedido-formulario textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    outline: none;
+    background: #111214;
+    color: var(--cream);
+}
+.pedido-formulario select:focus,
+.pedido-formulario textarea:focus {
+    border-color: var(--sand);
+}
+.pedido-formulario textarea { resize: vertical; }
+.pedido-cerrar,
+.imagen-modal-cerrar {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 5;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #111214;
+    color: var(--cream);
+    cursor: pointer;
+}
+.pedido-enviar { margin-top: 12px; }
+.pedido-ayuda {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Modal de imagen con la fotografía completa y dos acciones. */
+.imagen-modal-contenido {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+    min-height: 480px;
+}
+.imagen-modal-visual {
+    display: grid;
+    min-height: 420px;
+    max-height: 78dvh;
+    place-items: center;
+    padding: 24px;
+    background: #0c0d0f;
+}
+.imagen-modal-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 72dvh;
+    object-fit: contain;
+}
+.imagen-modal-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding: clamp(24px, 4vw, 38px);
+}
+.imagen-modal-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+.imagen-modal-acciones {
+    display: grid;
+    gap: 10px;
+}
+.imagen-modal-acciones .boton-banner {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+.imagen-modal-acciones .boton-secundario {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--cream);
+}
+
+/* Imágenes que abren el visor: señal visual y accesibilidad. */
+main img:not(.logo-imagen) { cursor: zoom-in; }
+a img { cursor: pointer; }
+
+/* Ajustes para pantallas medianas y móviles. */
+@media (max-width: 900px) {
+    .servicios-fotografia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .imagen-modal-contenido { grid-template-columns: 1fr; }
+    .imagen-modal-visual { min-height: 280px; max-height: 58dvh; }
+    .imagen-modal-visual img { max-height: 52dvh; }
+}
+@media (max-width: 600px) {
+    .seccion-como-pedir { margin: 8px; padding: 42px 16px; }
+    .como-pedir-pasos { grid-template-columns: 1fr; gap: 10px; }
+    .como-pedir-paso { padding: 18px; }
+    .como-pedir-entrega { align-items: flex-start; padding: 13px; }
+
+    /* RESTAURA LA COMPOSICIÓN ORIGINAL DE SERVICIOS SUBLIMARTS:
+       una tarjeta protagonista a la izquierda y dos más pequeñas
+       apiladas a la derecha, ocupando la misma altura. */
+    .servicios-fotografia-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        align-items: stretch;
+    }
+    .servicio-fotografia-card {
+        display: flex !important;
+        width: 100%;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 100%;
+        flex-direction: column;
+    }
+    .servicio-fotografia-card:first-child {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        min-height: 330px !important;
+    }
+    .servicio-fotografia-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 161px !important;
+    }
+    .servicio-fotografia-card:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+        min-height: 161px !important;
+    }
+    .servicio-fotografia-imagen {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+    .servicio-fotografia-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .servicio-fotografia-contenido {
+        min-height: 0 !important;
+        padding: 12px !important;
+        text-align: center;
+    }
+    .servicio-fotografia-contenido h3 {
+        font-size: 14px;
+        line-height: 1.15;
+    }
+    .servicio-fotografia-contenido p {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido {
+        padding: 8px !important;
+    }
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido h3 {
+        font-size: 12px;
+    }
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido p {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-ver-mas {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .imagen-modal { width: calc(100% - 18px); }
+    .imagen-modal-visual { min-height: 220px; padding: 12px; }
+    .imagen-modal-info { padding: 22px 18px; }
+    .imagen-modal-acciones .boton-banner { font-size: 11px; }
+    .pedido-formulario { padding: 28px 18px 22px; }
+}
+
+
+/* ============================================================
+   FORMATO DESTACADO — CARRUSEL DE CUATRO IMÁGENES
+   ============================================================ */
+#productoImagenCarrusel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+#productoImagenCarrusel .producto-imagen-ventana {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    overflow: hidden;
+}
+#productoImagenCarrusel .producto-imagen-pista {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform .45s ease;
+    will-change: transform;
+}
+#productoImagenCarrusel .producto-imagen-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    height: 100%;
+    margin: 0;
+}
+#productoImagenCarrusel .producto-imagen-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: contain;
+}
+#productoImagenCarrusel .producto-imagen-flecha {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(243,237,228,.55);
+    border-radius: 50%;
+    background: rgba(17,18,20,.78);
+    color: var(--cream, #f3ede4);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background .2s ease, color .2s ease;
+}
+#productoImagenCarrusel .producto-imagen-flecha:hover {
+    background: var(--sand, #b68a5a);
+    color: #111214;
+}
+#productoImagenCarrusel .producto-imagen-anterior { left: 14px; }
+#productoImagenCarrusel .producto-imagen-siguiente { right: 14px; }
+#productoImagenCarrusel .producto-imagen-indicadores {
+    position: absolute;
+    right: 0;
+    bottom: 14px;
+    left: 0;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+#productoImagenCarrusel .producto-imagen-indicadores button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(243,237,228,.5);
+    cursor: pointer;
+}
+#productoImagenCarrusel .producto-imagen-indicadores button.activo {
+    width: 22px;
+    border-radius: 8px;
+    background: var(--sand, #b68a5a);
+}
+/* Mantiene expresamente el orden original de Servicios SublimArts. */
+.servicios-fotografia-grid > .servicio-fotografia-card:nth-child(1) { order: 1; }
+.servicios-fotografia-grid > .servicio-fotografia-card:nth-child(2) { order: 2; }
+.servicios-fotografia-grid > .servicio-fotografia-card:nth-child(3) { order: 3; }
+@media (max-width: 600px) {
+    #productoImagenCarrusel .producto-imagen-ventana,
+    #productoImagenCarrusel .producto-imagen-slide img { min-height: 260px; }
+    #productoImagenCarrusel .producto-imagen-flecha { width: 36px; height: 36px; }
+    #productoImagenCarrusel .producto-imagen-anterior { left: 8px; }
+    #productoImagenCarrusel .producto-imagen-siguiente { right: 8px; }
+}
+
+
+/* ============================================================
+   SERVICIOS SUBLIMARTS — IMAGEN A PANTALLA COMPLETA EN CADA TARJETA
+   La imagen ocupa toda la tarjeta. Los textos y "Ver más" quedan
+   superpuestos sobre la fotografía, sin una franja/contendor aparte.
+   Se conserva la distribución de tarjetas y el orden existente.
+   ============================================================ */
+
+.servicios-fotografia-grid > .servicio-fotografia-card {
+    position: relative !important;
+    display: block !important;
+    min-width: 0;
+    min-height: 390px;
+    height: 100%;
+    padding: 0 !important;
+    overflow: hidden;
+    text-align: left !important;
+    isolation: isolate;
+    background: #111214;
+}
+
+/* El wrapper deja de generar una caja: la imagen pasa a ocupar
+   visualmente toda la tarjeta, sin una zona separada para la foto. */
+.servicio-fotografia-card > .servicio-fotografia-imagen {
+    display: contents !important;
+}
+
+.servicio-fotografia-card > .servicio-fotografia-imagen img {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    transform: none !important;
+}
+
+/* Degradado discreto únicamente detrás de los textos para mantenerlos
+   legibles sin ocultar innecesariamente la fotografía. */
+.servicio-fotografia-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 9, 10, .10) 0%,
+        rgba(8, 9, 10, 0) 38%,
+        rgba(8, 9, 10, .78) 100%
+    );
+}
+
+.servicio-fotografia-card > .servicio-fotografia-contenido {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    display: flex !important;
+    min-height: 0 !important;
+    height: 100%;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    gap: 0;
+    padding: clamp(14px, 2vw, 25px) !important;
+    text-align: left !important;
+    background: transparent !important;
+    pointer-events: none;
+}
+
+.servicio-fotografia-contenido .servicio-numero {
+    margin: auto 0 9px !important;
+    color: #e1b783;
+    font-size: clamp(17px, 2vw, 24px);
+}
+
+.servicio-fotografia-contenido h3 {
+    margin: 0 0 7px !important;
+    color: #fff;
+    font-size: clamp(19px, 2.1vw, 29px);
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.servicio-fotografia-contenido p {
+    max-width: 95%;
+    margin: 0 0 12px !important;
+    color: rgba(255, 255, 255, .88);
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.servicio-fotografia-contenido .servicio-ver-mas {
+    position: relative;
+    z-index: 3;
+    align-self: flex-start !important;
+    margin: 0;
+    padding: 9px 13px;
+    border: 1px solid rgba(255, 255, 255, .65);
+    background: rgba(17, 18, 20, .58);
+    color: #fff;
+    pointer-events: auto;
+    backdrop-filter: blur(4px);
+}
+
+.servicio-fotografia-contenido .servicio-ver-mas:hover {
+    border-color: #b68a5a;
+    background: #b68a5a;
+    color: #111214;
+}
+
+.servicio-fotografia-card:hover > .servicio-fotografia-imagen img {
+    transform: scale(1.025) !important;
+    transition: transform .45s ease;
+}
+
+/* Escritorio: tres tarjetas de igual altura, cada fotografía a sangre. */
+@media (min-width: 901px) {
+    .servicios-fotografia-grid {
+        align-items: stretch;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card {
+        min-height: 390px;
+    }
+}
+
+/* Tablet: conserva la grilla existente y la imagen sigue cubriendo
+   toda la superficie de cada tarjeta. */
+@media (min-width: 601px) and (max-width: 900px) {
+    .servicios-fotografia-grid > .servicio-fotografia-card {
+        min-height: 340px;
+    }
+}
+
+/* Móvil: una tarjeta grande a la izquierda y dos apiladas a la derecha.
+   Las otras tarjetas, si existen, continúan en la fila inferior. */
+@media (max-width: 600px) {
+    .servicios-fotografia-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card {
+        min-width: 0;
+        min-height: 0 !important;
+        height: 100%;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card:first-child {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        min-height: 330px !important;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 161px !important;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+        min-height: 161px !important;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card:nth-child(4) {
+        grid-column: 1;
+        grid-row: 3;
+        min-height: 205px !important;
+    }
+
+    .servicios-fotografia-grid > .servicio-fotografia-card:nth-child(5) {
+        grid-column: 2;
+        grid-row: 3;
+        min-height: 205px !important;
+    }
+
+    .servicio-fotografia-card > .servicio-fotografia-contenido {
+        padding: 11px !important;
+    }
+
+    .servicio-fotografia-contenido .servicio-numero {
+        margin-bottom: auto !important;
+        font-size: 16px;
+    }
+
+    .servicio-fotografia-contenido h3 {
+        margin-bottom: 5px !important;
+        font-size: 16px;
+        line-height: 1.05;
+    }
+
+    .servicio-fotografia-contenido p {
+        max-width: 100%;
+        margin-bottom: 8px !important;
+        font-size: 8px;
+        line-height: 1.3;
+    }
+
+    .servicio-fotografia-contenido .servicio-ver-mas {
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido {
+        padding: 8px !important;
+    }
+
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido .servicio-numero {
+        font-size: 13px;
+    }
+
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido h3 {
+        font-size: 12px;
+    }
+
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido p {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .servicio-fotografia-card:nth-child(n + 2) .servicio-fotografia-contenido .servicio-ver-mas {
+        padding: 5px 7px;
+        font-size: 7px;
+    }
+}
+
+/* ============================================================
+   CORRECCIÓN EXCLUSIVA PC — SERVICIOS SUBLIMARTS
+   No modifica la presentación ni distribución móvil.
+   ============================================================ */
+
+@media (min-width: 901px) {
+
+    /* Distribución de las tarjetas en escritorio */
+    .seccion-servicios-fotografia .servicios-fotografia-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        align-items: stretch !important;
+    }
+
+    /* Evita que reveal mantenga las tarjetas ocultas */
+    .seccion-servicios-fotografia .servicio-fotografia-card,
+    .seccion-servicios-fotografia .servicio-fotografia-card.reveal {
+        position: relative !important;
+        display: block !important;
+        min-width: 0 !important;
+        min-height: 390px !important;
+        height: 390px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        isolation: isolate !important;
+    }
+
+    /* Recupera una caja real para el contenedor de la fotografía */
+    .seccion-servicios-fotografia .servicio-fotografia-imagen {
+        position: absolute !important;
+        display: block !important;
+        inset: 0 !important;
+        z-index: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Imagen ocupando toda la tarjeta */
+    .seccion-servicios-fotografia .servicio-fotografia-imagen img {
+        position: absolute !important;
+        display: block !important;
+        inset: 0 !important;
+        z-index: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Contenido superpuesto sobre la fotografía */
+    .seccion-servicios-fotografia .servicio-fotografia-contenido {
+        position: absolute !important;
+        display: flex !important;
+        inset: 0 !important;
+        z-index: 2 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-end !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: none;
+    }
+
+    .seccion-servicios-fotografia .servicio-ver-mas {
+        pointer-events: auto !important;
+    }
+}

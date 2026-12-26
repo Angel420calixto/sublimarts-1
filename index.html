@@ -33,7 +33,7 @@
         "name": "SublimArts",
         "description": "Cuadros personalizados en aluminio HD",
         "url": "https://sublimarts.001webhospedaje.com/",
-        "telephone": "+56912345678",
+        "telephone": "+56982045756",
         "image": "img/logo-sublimarts.png",
         "address": {
             "@type": "PostalAddress",
@@ -93,7 +93,7 @@
                 "name": "¿Qué tamaños están disponibles?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Manejamos tamaños estándar: 30x40cm, 40x60cm, 50x70cm, 60x90cm y 70x100cm. También realizamos medidas personalizadas."
+                    "text": "Actualmente puedes consultar por formatos A4 y 30 × 40 cm. Si necesitas otra medida, consúltanos su disponibilidad."
                 }
             }
         ]
@@ -105,13 +105,9 @@
     <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
     <!-- Botón WhatsApp -->
-    <a href="https://wa.me/56982045756?text=Hola%20SublimArts,%20quiero%20más%20información"
-       class="whatsapp-button"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Contactar por WhatsApp">
+    <button type="button" class="whatsapp-button" id="abrirPedido" aria-label="Realizar pedido por WhatsApp">
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
-    </a>
+    </button>
 
     <!-- HEADER -->
     <header class="header-principal">
@@ -135,7 +131,7 @@
                                 Categorías
                                 <i class="fas fa-chevron-down flecha-desplegable" aria-hidden="true"></i>
                             </button>
-                            <ul class="submenu" id="submenuCategorias">
+                            <ul class="submenu" id="submenuCategorias" hidden>
                                 <li><a href="animeGamer.html">Anime y Gamer</a></li>
                                 <li><a href="autosMotos.html">Autos y Motos</a></li>
                                 <li><a href="paisajesCiudades.html">Paisajes y Ciudades</a></li>
@@ -234,7 +230,25 @@
             </div>
         </section>
 
-        <!-- 2. ¿QUÉ ES UNA IMPRESIÓN EN METAL? -->
+        <!-- CÓMO HACER TU PEDIDO -->
+        <section class="seccion-como-pedir" id="como-pedir" aria-labelledby="como-pedir-titulo">
+            <div class="contenedor-seccion">
+                <div class="como-pedir-intro">
+                    <span class="eyebrow">PEDIDOS FÁCILES POR WHATSAPP</span>
+                    <h2 id="como-pedir-titulo">Tu diseño, tu cuadro, en pocos pasos.</h2>
+                    <p>Elige un diseño de nuestra tienda o prepara tu propia fotografía. Completa el formulario y continúa por WhatsApp para coordinar tu pedido.</p>
+                </div>
+                <div class="como-pedir-pasos">
+                    <article class="como-pedir-paso"><span>01</span><h3>Elige tu diseño</h3><p>Explora las categorías o selecciona una imagen de nuestras galerías. También puedes usar una foto o diseño propio.</p></article>
+                    <article class="como-pedir-paso"><span>02</span><h3>Completa el formulario</h3><p>Indica el tipo de cuadro, temática, medida y localidad. El formulario preparará tu mensaje de pedido.</p></article>
+                    <article class="como-pedir-paso"><span>03</span><h3>Envía tu imagen por WhatsApp</h3><p>Al continuar, se abrirá WhatsApp con los datos del pedido. Adjunta allí tu fotografía, imagen o diseño mediante el clip.</p></article>
+                </div>
+                <div class="como-pedir-entrega"><i class="fas fa-truck-fast" aria-hidden="true"></i><p><strong>Entrega local:</strong> para pedidos de Talca y San Clemente, la entrega se coordina durante el día o, como máximo, al día siguiente.</p></div>
+                <button type="button" class="boton-banner" data-open-order><span class="boton-texto">Comenzar mi pedido</span><i class="fab fa-whatsapp" aria-hidden="true"></i></button>
+            </div>
+        </section>
+
+        <!-- 2. ¿QUÉ ES UNA IMPRESIÓN EN METAL?
 <section class="seccion-que-es" id="que-es">
     <div class="contenedor-seccion">
 
@@ -257,6 +271,7 @@
             </ul>
         </div>
 
+<!--
         <div class="videos-aluminio reveal">
 
             <div class="videos-aluminio-encabezado">
@@ -310,7 +325,8 @@
                 Desliza para descubrir los tres videos.
             </p>
 
-        </div>
+        </div>\nVIDEOS DESACTIVADOS TEMPORALMENTE
+-->
 
     </div>
 </section>
@@ -334,7 +350,7 @@
                         data-description="Cuadro Premium sublimado sobre aluminio de 0,45 mm con marco de aluminio, en formato máximo de 30 × 40 cm."
                         data-image="img/Tríptico costero sobre consola moderna.png">
                         <div class="servicio-fotografia-imagen">
-                            <img src="img/Tríptico costero sobre consola moderna.png"
+                            <img src="img/paisajes/Caballos al Atardecer en Aluminio Premium.png"
                                  alt="impresion para cuadros de licenciatura en aluminio"
                                  loading="lazy">
                         </div>
@@ -406,6 +422,54 @@
                 </div>
             </div>
         </dialog>
+
+        <!-- FORMULARIO DE PEDIDO: CONTINÚA POR WHATSAPP -->
+        <dialog class="pedido-modal" id="pedidoModal" aria-labelledby="pedidoModalTitulo">
+            <form class="pedido-formulario" id="pedidoFormulario">
+                <button class="pedido-cerrar" type="button" data-close-dialog="pedidoModal" aria-label="Cerrar formulario"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                <span class="eyebrow">COTIZA Y ENCARGA</span>
+                <h2 id="pedidoModalTitulo">Cuéntanos qué cuadro quieres.</h2>
+                <p class="pedido-intro">Completa estos datos. Al continuar se abrirá WhatsApp con tu solicitud para que puedas adjuntar tu imagen o fotografía.</p>
+                <label for="pedidoTipo">Tipo de cuadro</label>
+                <select id="pedidoTipo" name="tipo" required>
+                    <option value="">Selecciona una opción</option><option>Individual</option><option>Seccionado</option><option>Composición de varios cuadros</option><option>Otro / necesito orientación</option>
+                </select>
+                <label for="pedidoTematica">Temática o categoría</label>
+                <select id="pedidoTematica" name="tematica" required>
+                    <option value="">Selecciona una temática</option><option>Anime</option><option>Gamer</option><option>Deportes</option><option>Autos y motos</option><option>Películas y series</option><option>Paisajes y ciudades</option><option>Religión y espiritualidad</option><option>Retratos / fotografía personal</option><option>Diseño propio / otra temática</option>
+                </select>
+                <label for="pedidoMedida">Medida</label>
+                <select id="pedidoMedida" name="medida" required>
+                    <option value="">Selecciona una medida</option><option>A4</option><option>30 × 40 cm</option><option>Otra medida (consultar disponibilidad)</option>
+                </select>
+                <label for="pedidoLocalidad">¿Dónde recibirás tu pedido?</label>
+                <select id="pedidoLocalidad" name="localidad" required>
+                    <option value="">Selecciona tu localidad</option><option>Talca</option><option>San Clemente</option><option>Otra localidad</option>
+                </select>
+                <label for="pedidoDetalle">Detalles adicionales (opcional)</label>
+                <textarea id="pedidoDetalle" name="detalle" rows="3" placeholder="Cuéntanos algún detalle de tu diseño o pedido."></textarea>
+                <input type="hidden" id="pedidoDiseno" name="diseno" value="">
+                <button class="boton-banner pedido-enviar" type="submit"><span class="boton-texto">Continuar por WhatsApp</span><i class="fab fa-whatsapp" aria-hidden="true"></i></button>
+                <small class="pedido-ayuda">Recuerda adjuntar tu fotografía, imagen o diseño directamente en el chat de WhatsApp.</small>
+            </form>
+        </dialog>
+
+        <!-- VISOR GENERAL DE IMÁGENES -->
+        <dialog class="imagen-modal" id="imagenModal" aria-labelledby="imagenModalTitulo">
+            <div class="imagen-modal-contenido">
+                <button type="button" class="imagen-modal-cerrar" data-close-dialog="imagenModal" aria-label="Cerrar imagen"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                <div class="imagen-modal-visual"><img id="imagenModalFoto" src="" alt=""></div>
+                <div class="imagen-modal-info">
+                    <span class="eyebrow">DISEÑO SUBLIMARTS</span>
+                    <h2 id="imagenModalTitulo">Diseño seleccionado</h2>
+                    <p id="imagenModalDescripcion">Consulta por este diseño o revisa otros formatos disponibles.</p>
+                    <div class="imagen-modal-acciones">
+                        <button type="button" class="boton-banner" id="imagenModalConsultar"><span class="boton-texto">Encargar o consultar por este diseño</span><i class="fab fa-whatsapp" aria-hidden="true"></i></button>
+                        <a class="boton-banner boton-secundario" id="imagenModalFormatos" href="seccionados.html"><span class="boton-texto">Ver más formatos de este diseño</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </dialog>
         <!-- =====================================================
              PRODUCTO PRINCIPAL
              Edita imagen, medida y precio directamente aquí.
@@ -414,15 +478,35 @@
             <div class="contenedor-seccion">
                 <div class="producto-principal-grid">
 
-                    <div class="producto-principal-imagen reveal">
-                        <!-- CAMBIA SOLO EL SRC PARA CAMBIAR LA IMAGEN -->
-                        <img
-                            src="img/Tríptico costero sobre sofá moderno.png"
-                            alt="Cuadro personalizado de aluminio HD de 30 x 40 centímetros"
-                            width="900"
-                            height="900"
-                            loading="lazy"
-                        >
+                    <div class="producto-principal-imagen reveal" id="productoImagenCarrusel" aria-label="Galería de formatos destacados SublimArts">
+                        <button class="producto-imagen-flecha producto-imagen-anterior" type="button" aria-label="Imagen anterior">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="producto-imagen-ventana">
+                            <div class="producto-imagen-pista" id="productoImagenPista">
+                                <figure class="producto-imagen-slide activo">
+                                    <img src="img/Tríptico costero sobre sofá moderno.png" alt="Cuadro personalizado de aluminio HD de 30 x 40 centímetros" width="900" height="900" loading="lazy">
+                                </figure>
+                                <figure class="producto-imagen-slide">
+                                    <img src="img/Tríptico costero sobre consola moderna.png" alt="Cuadro decorativo sublimado en aluminio sobre consola" width="900" height="900" loading="lazy">
+                                </figure>
+                                <figure class="producto-imagen-slide">
+                                    <img src="img/seccionados/Sala acogedora con arte de la Vía Láctea.png" alt="Composición de cuadros seccionados en aluminio" width="900" height="900" loading="lazy">
+                                </figure>
+                                <figure class="producto-imagen-slide">
+                                    <img src="img/seccionados/Sala acogedora con tres escudos deportivos.png" alt="Cuadros decorativos deportivos sublimados en aluminio" width="900" height="900" loading="lazy">
+                                </figure>
+                            </div>
+                        </div>
+                        <button class="producto-imagen-flecha producto-imagen-siguiente" type="button" aria-label="Imagen siguiente">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                        <div class="producto-imagen-indicadores" aria-label="Seleccionar imagen">
+                            <button type="button" class="activo" aria-label="Mostrar imagen 1" aria-current="true"></button>
+                            <button type="button" aria-label="Mostrar imagen 2"></button>
+                            <button type="button" aria-label="Mostrar imagen 3"></button>
+                            <button type="button" aria-label="Mostrar imagen 4"></button>
+                        </div>
                     </div>
 
                     <div class="producto-principal-contenido reveal">
@@ -610,34 +694,6 @@
 
        
 
-        <!-- 5. PROCESO — 3 PASOS -->
-        <section class="seccion-proceso" id="proceso">
-            <div class="contenedor-seccion">
-                <h2 class="titulo-seccion reveal">Así creamos tu cuadro</h2>
-                <p class="subtitulo-seccion reveal">Tres pasos, del pedido a la pared</p>
-
-                <div class="proceso-pista">
-                    <article class="paso-item reveal">
-                        <span class="paso-numero">01</span>
-                        <h3>Elige</h3>
-                        <p>Elige una categoría, una imagen propia o cuéntanos tu idea.</p>
-                    </article>
-                    <div class="paso-conector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
-                    <article class="paso-item reveal">
-                        <span class="paso-numero">02</span>
-                        <h3>Personaliza</h3>
-                        <p>Adaptamos tu diseño, ajustamos tamaño y preparamos tu cuadro.</p>
-                    </article>
-                    <div class="paso-conector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
-                    <article class="paso-item reveal">
-                        <span class="paso-numero">03</span>
-                        <h3>Creamos</h3>
-                        <p>Fabricamos tu cuadro en aluminio HD y coordinamos la entrega.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- 6. GALERÍA DE MOUSE PADS PERSONALIZADOS -->
         <section class="seccion-personaliza" id="personaliza">
             <div class="contenedor-seccion">
@@ -668,7 +724,7 @@
                 </div>
 
                 <div class="personaliza-cta reveal">
-                    <a href="https://wa.me/56912345678?text=Hola%20SublimArts,%20quiero%20personalizar%20un%20mouse%20pad" class="boton-banner" target="_blank" rel="noopener noreferrer">
+                    <a href="#pedidoModal" class="boton-banner wa-link">
                         <span class="boton-texto">Quiero personalizar mi mouse pad</span>
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     </a>
@@ -693,7 +749,7 @@
                         <div class="carrusel-pista" id="muroPista">
                             <div class="muro-item">
                                 <img src="img/seccionados/Imagen de ChatGPT 24 dic 2026, 12_30_11 a.m.webp" alt="Composición fotográfica dividida en dos cuadros de aluminio de 30 por 40 centímetros" loading="lazy" width="1000" height="750">
-                                <div class="muro-overlay"><p>Composición de 2 cuadros · 30 × 40 cm</p></div>
+                                <div class="muro-overlay"><p>Composición de 2 cuadros · 30 × 40 cm</p></div> 
                             </div>
                             <div class="muro-item">
                                 <img src="img/seccionados/Imagen de ChatGPT 24 dic 2026, 12_29_28 a.m.webp" alt="Composición panorámica dividida en tres cuadros de aluminio de 30 por 40 centímetros" loading="lazy" width="1000" height="750">
@@ -930,7 +986,7 @@
                             <i class="fas fa-chevron-down faq-icono" aria-hidden="true"></i>
                         </summary>
                         <div class="faq-respuesta">
-                            <p>Manejamos tamaños estándar: 30x40cm, 40x60cm, 50x70cm, 60x90cm y 70x100cm. También realizamos medidas personalizadas.</p>
+                            <p>Actualmente puedes consultar por formatos A4 y 30 × 40 cm. Si necesitas otra medida, consúltanos su disponibilidad.</p>
                         </div>
                     </details>
                 </div>
@@ -940,7 +996,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="footer-principal" id="contacto">
+    <footer class="footer-principal" id="footer-contacto">
         <div class="contenedor-footer">
             <div class="columna-footer">
                 <div class="titulo-footer">SublimArts</div>

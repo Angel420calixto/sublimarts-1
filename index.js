@@ -76,6 +76,8 @@ document.addEventListener("DOMContentLoaded", () => {
         categoryMenu.hidden = false;
     };
 
+    closeCategoryMenu();
+
     const toggleCategoryMenu = (event) => {
         event?.preventDefault();
         event?.stopPropagation();
@@ -703,6 +705,367 @@ document.addEventListener("DOMContentLoaded", () => {
             { once: true }
         );
     });
+
+    /* =========================================================
+       FORMULARIO DE PEDIDO POR WHATSAPP
+       ========================================================= */
+
+    const orderDialog = $("#pedidoModal");
+    const orderForm = $("#pedidoFormulario");
+    const orderDesign = $("#pedidoDiseno");
+    const orderType = $("#pedidoTipo");
+    const orderTheme = $("#pedidoTematica");
+    const orderSize = $("#pedidoMedida");
+    const orderLocation = $("#pedidoLocalidad");
+    const orderDetails = $("#pedidoDetalle");
+
+    const showDialog = (dialog) => {
+        if (!dialog) return;
+
+        if (typeof dialog.showModal === "function") {
+            if (!dialog.open) dialog.showModal();
+        } else {
+            dialog.setAttribute("open", "");
+        }
+    };
+
+    const hideDialog = (dialog) => {
+        if (!dialog) return;
+
+        if (typeof dialog.close === "function" && dialog.open) {
+            dialog.close();
+        } else {
+            dialog.removeAttribute("open");
+        }
+    };
+
+    const openOrderForm = (design = "", theme = "") => {
+        const isMessage = /^Hola SublimArts/i.test(design);
+
+        if (orderDesign) {
+            orderDesign.value = isMessage ? "" : (design || "");
+        }
+
+        if (isMessage && orderDetails) {
+            orderDetails.value = design;
+        }
+
+        if (orderTheme && theme) {
+            const matchingOption = [...orderTheme.options].find(
+                (option) =>
+                    option.textContent.trim().toLowerCase() ===
+                    theme.toLowerCase()
+            );
+
+            if (matchingOption) {
+                orderTheme.value = matchingOption.value;
+            }
+        }
+
+        showDialog(orderDialog);
+    };
+
+    $("#abrirPedido")?.addEventListener("click", () => openOrderForm());
+
+    $$("[data-open-order]").forEach((button) => {
+        button.addEventListener("click", () => openOrderForm());
+    });
+
+    $$(".wa-link").forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            openOrderForm(link.dataset.message || "");
+        });
+    });
+
+    $$("[data-close-dialog]").forEach((button) => {
+        button.addEventListener("click", () => {
+            hideDialog($("#" + button.dataset.closeDialog));
+        });
+    });
+
+    orderForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!orderForm.reportValidity()) return;
+
+        const fields = [
+            ["Tipo de cuadro", orderType?.value],
+            ["Temática", orderTheme?.value],
+            ["Medida", orderSize?.value],
+            ["Localidad", orderLocation?.value],
+            [
+                "Diseño consultado",
+                orderDesign?.value || "Aún no he elegido un diseño"
+            ],
+            [
+                "Detalles",
+                orderDetails?.value?.trim() || "Sin detalles adicionales"
+            ]
+        ];
+
+        const localDelivery = [
+            "Talca",
+            "San Clemente"
+        ].includes(orderLocation?.value);
+
+        const message = [
+            "Hola SublimArts, quiero realizar un pedido.",
+            "",
+            ...fields.map(
+                ([label, value]) => `${label}: ${value}`
+            ),
+            "",
+            localDelivery
+                ? "Estoy en Talca/San Clemente. Quisiera coordinar la entrega local (durante el día o, como máximo, al día siguiente)."
+                : "Quisiera consultar las opciones y plazos de entrega.",
+            "",
+            "Adjuntaré mi imagen, fotografía o diseño en este chat."
+        ].join("\n");
+
+        const whatsappUrl =
+            `https://wa.me/56982045756?text=${encodeURIComponent(message)}`;
+
+        window.open(
+            whatsappUrl,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        hideDialog(orderDialog);
+    });
+
+    /* =========================================================
+       VISOR DE IMÁGENES DE TODA LA PÁGINA
+       - No intercepta imágenes dentro de enlaces a otras páginas.
+       ========================================================= */
+
+    const imageDialog = $("#imagenModal");
+    const imageModalPhoto = $("#imagenModalFoto");
+    const imageModalTitle = $("#imagenModalTitulo");
+    const imageModalDescription = $("#imagenModalDescripcion");
+    const imageModalConsult = $("#imagenModalConsultar");
+    const imageModalFormats = $("#imagenModalFormatos");
+
+    let currentImageDesign = "";
+    let currentImageTheme = "";
+
+    const categoryPages = [
+        {
+            match: ["anime-gamer", "animegamer"],
+            url: "animeGamer.html",
+            theme: "Anime y Gamer"
+        },
+        {
+            match: ["autos-motos", "autosmotos"],
+            url: "autosMotos.html",
+            theme: "Autos y motos"
+        },
+        {
+            match: ["paisajes", "ciudades"],
+            url: "paisajesCiudades.html",
+            theme: "Paisajes y ciudades"
+        },
+        {
+            match: ["religion"],
+            url: "religionEspiritualidad.html",
+            theme: "Religión y espiritualidad"
+        },
+        {
+            match: ["peliculas", "series"],
+            url: "peliculasSeries.html",
+            theme: "Películas y series"
+        },
+        {
+            match: ["deportes"],
+            url: "deportes.html",
+            theme: "Deportes"
+        },
+        {
+            match: ["retratos"],
+            url: "retratos-personalizados.html",
+            theme: "Retratos"
+        },
+        {
+            match: ["seccionados"],
+            url: "seccionados.html",
+            theme: "Seccionados"
+        },
+        {
+            match: ["mauspad", "mouse-pads"],
+            url: "mouse-pads.html",
+            theme: "Mouse pads"
+        }
+    ];
+
+    const getImageInfo = (image) => {
+        const source = image.currentSrc || image.src || "";
+        const normalized = source.toLowerCase();
+
+        const category = categoryPages.find((item) =>
+            item.match.some((part) => normalized.includes(part))
+        );
+
+        const parent = image.closest(
+            ".portfolio-item, .muro-item, .destacado-card, .personaliza-card, " +
+            ".comparacion-columna, .producto-principal-imagen, .servicio-fotografia-card, " +
+            ".promo-gallery figure, .category-grid > *, .hero-slide"
+        );
+
+        const heading = parent?.querySelector("h2, h3, h4, span, p");
+
+        const title =
+            heading?.textContent?.trim() ||
+            image.alt ||
+            "Diseño SublimArts";
+
+        return {
+            source,
+            title,
+            category: category?.theme || "Diseño personalizado",
+            moreUrl: category?.url || "seccionados.html"
+        };
+    };
+
+    const openImageViewer = (image) => {
+        if (!image || !imageDialog || !imageModalPhoto) return;
+
+        const info = getImageInfo(image);
+
+        currentImageDesign = info.title;
+        currentImageTheme = info.category;
+
+        imageModalPhoto.src = info.source;
+        imageModalPhoto.alt = image.alt || info.title;
+
+        if (imageModalTitle) {
+            imageModalTitle.textContent = info.title;
+        }
+
+        if (imageModalDescription) {
+            imageModalDescription.textContent =
+                `${info.category}. Consulta por este diseño, sus medidas y formatos disponibles.`;
+        }
+
+        if (imageModalFormats) {
+            imageModalFormats.href = info.moreUrl;
+        }
+
+        showDialog(imageDialog);
+    };
+
+    document.addEventListener("click", (event) => {
+        const image = event.target.closest("img");
+
+        if (!image || image.classList.contains("logo-imagen")) {
+            return;
+        }
+
+        const anchor = image.closest("a[href]");
+
+        if (anchor) {
+            const href = anchor.getAttribute("href") || "";
+
+            if (anchor.classList.contains("wa-link")) return;
+
+            if (href && href !== "#" && !href.startsWith("#")) {
+                return;
+            }
+        }
+
+        if (
+            image.closest(
+                "button, .modal-servicio, .imagen-modal, .pedido-modal"
+            )
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        openImageViewer(image);
+    });
+
+    imageModalConsult?.addEventListener("click", () => {
+        hideDialog(imageDialog);
+        openOrderForm(currentImageDesign, currentImageTheme);
+    });
+
+    [imageDialog, orderDialog, serviceModal].forEach((dialog) => {
+        dialog?.addEventListener("click", (event) => {
+            if (event.target === dialog) {
+                hideDialog(dialog);
+            }
+        });
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            hideDialog(imageDialog);
+            hideDialog(orderDialog);
+        }
+    });
+
+    /* =========================================================
+       CARRUSEL DE IMÁGENES — FORMATO DESTACADO SUBLIMARTS
+       ========================================================= */
+
+    const featuredCarousel = $("#productoImagenCarrusel");
+
+    if (featuredCarousel) {
+        const featuredTrack = $("#productoImagenPista", featuredCarousel);
+        const featuredSlides = $$(".producto-imagen-slide", featuredCarousel);
+        const featuredDots = $$(".producto-imagen-indicadores button", featuredCarousel);
+        const featuredPrev = $(".producto-imagen-anterior", featuredCarousel);
+        const featuredNext = $(".producto-imagen-siguiente", featuredCarousel);
+
+        let featuredIndex = 0;
+
+        const showFeaturedImage = (index) => {
+            if (!featuredTrack || !featuredSlides.length) return;
+
+            featuredIndex =
+                (index + featuredSlides.length) % featuredSlides.length;
+
+            featuredTrack.style.transform =
+                `translateX(-${featuredIndex * 100}%)`;
+
+            featuredSlides.forEach((slide, i) => {
+                slide.classList.toggle(
+                    "activo",
+                    i === featuredIndex
+                );
+            });
+
+            featuredDots.forEach((dot, i) => {
+                dot.classList.toggle(
+                    "activo",
+                    i === featuredIndex
+                );
+
+                if (i === featuredIndex) {
+                    dot.setAttribute("aria-current", "true");
+                } else {
+                    dot.removeAttribute("aria-current");
+                }
+            });
+        };
+
+        featuredPrev?.addEventListener("click", () => {
+            showFeaturedImage(featuredIndex - 1);
+        });
+
+        featuredNext?.addEventListener("click", () => {
+            showFeaturedImage(featuredIndex + 1);
+        });
+
+        featuredDots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                showFeaturedImage(index);
+            });
+        });
+
+        showFeaturedImage(0);
+    }
 
     /* =========================================================
        ESTADO INICIAL

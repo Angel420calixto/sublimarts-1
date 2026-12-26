@@ -1590,3 +1590,590 @@ body.pagina-mousepads {
         grid-column: auto;
     }
 }
+
+
+
+/* ============================================================
+   AJUSTES FINALES · MOUSE PADS
+   Espacio superior, menú móvil oculto y visor con acciones.
+   ============================================================ */
+
+/* Evita desplazamientos horizontales que dejan ver el panel móvil. */
+html,
+body.pagina-mousepads {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+    overflow-x: clip;
+}
+
+body.pagina-mousepads main#contenido-principal {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* El hero comienza inmediatamente debajo del encabezado. */
+.pagina-mousepads .mp-hero {
+    margin-top: 0 !important;
+}
+
+/* Menú móvil: permanece realmente oculto hasta pulsar el botón. */
+@media (max-width: 760px) {
+    .pagina-mousepads .mp-header {
+        margin: 0 !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal {
+        top: 70px !important;
+        right: 0 !important;
+        left: auto !important;
+        width: min(86vw, 360px) !important;
+        max-width: 100vw !important;
+        height: calc(100dvh - 70px) !important;
+        max-height: calc(100dvh - 70px) !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        transform: translate3d(105%, 0, 0) !important;
+        pointer-events: none !important;
+        transition:
+            transform .28s ease,
+            opacity .2s ease,
+            visibility .28s ease !important;
+        will-change: transform;
+    }
+
+    .pagina-mousepads .mp-header.menu-open nav.mp-nav#menuPrincipal {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: translate3d(0, 0, 0) !important;
+        pointer-events: auto !important;
+    }
+
+    .pagina-mousepads .menu-overlay {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .pagina-mousepads .menu-overlay.active {
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    /* Sin espacio artificial encima de la portada en móvil. */
+    .pagina-mousepads main,
+    .pagina-mousepads .mp-hero,
+    .pagina-mousepads .mp-hero-media {
+        margin-block-start: 0 !important;
+    }
+
+    .pagina-mousepads .mp-hero {
+        padding-block-start: 0 !important;
+    }
+}
+
+/* Visor: imagen centrada y zona de botones debajo. */
+.pagina-mousepads .mp-lightbox {
+    box-sizing: border-box;
+    width: min(94vw, 1100px);
+    max-width: 94vw;
+    max-height: 94dvh;
+    padding: 48px 58px 62px;
+    overflow: auto;
+    margin: auto;
+}
+
+.pagina-mousepads .mp-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.pagina-mousepads .mp-lightbox-figure {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.pagina-mousepads .mp-lightbox-figure img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(66dvh, 760px);
+    margin-inline: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.pagina-mousepads .mp-lightbox-figure figcaption {
+    max-width: 100%;
+    margin-top: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.pagina-mousepads .mp-lightbox-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 4px auto 0;
+}
+
+.pagina-mousepads .mp-lightbox-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 17px;
+    border: 1px solid var(--mp-gold);
+    border-radius: 999px;
+    color: var(--mp-gold-light);
+    background: #17181b;
+    font-size: .82rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.pagina-mousepads .mp-lightbox-actions .mp-lightbox-consult {
+    color: #111214;
+    background: var(--mp-gold-light);
+    border-color: var(--mp-gold-light);
+}
+
+.pagina-mousepads .mp-lightbox-actions a:hover {
+    color: #111214;
+    background: var(--mp-gold);
+    border-color: var(--mp-gold);
+}
+
+.pagina-mousepads .mp-lightbox-count {
+    bottom: 12px;
+}
+
+@media (max-width: 760px) {
+    .pagina-mousepads .mp-lightbox {
+        width: 96vw;
+        max-width: 96vw;
+        max-height: 94dvh;
+        padding: 48px 38px 62px;
+        border-radius: 13px;
+    }
+
+    .pagina-mousepads .mp-lightbox[open] {
+        gap: 10px;
+    }
+
+    .pagina-mousepads .mp-lightbox-figure img {
+        max-width: 100%;
+        max-height: 57dvh;
+    }
+
+    .pagina-mousepads .mp-lightbox-actions {
+        flex-direction: column;
+        gap: 8px;
+        padding-inline: 4px;
+    }
+
+    .pagina-mousepads .mp-lightbox-actions a {
+        width: min(100%, 330px);
+        min-height: 43px;
+        font-size: .78rem;
+    }
+
+    .pagina-mousepads .mp-lightbox-prev,
+    .pagina-mousepads .mp-lightbox-next {
+        top: 42%;
+    }
+}
+
+@media (max-width: 390px) {
+    .pagina-mousepads .mp-lightbox {
+        padding-inline: 32px;
+    }
+
+    .pagina-mousepads .mp-lightbox-actions a {
+        padding-inline: 10px;
+    }
+}
+
+
+/* ============================================================
+   CORRECCIÓN FINAL · MENÚ MÓVIL FIJO Y CIERRE DEL VISOR
+   ============================================================ */
+
+@media (max-width: 760px) {
+    .pagina-mousepads .mp-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 10000 !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal {
+        position: fixed !important;
+        top: 70px !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: min(86vw, 360px) !important;
+        height: calc(100dvh - 70px) !important;
+        max-height: calc(100dvh - 70px) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        z-index: 10003 !important;
+    }
+
+    .pagina-mousepads .mp-header.menu-open nav.mp-nav#menuPrincipal {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: translate3d(0, 0, 0) !important;
+        pointer-events: auto !important;
+    }
+
+    .pagina-mousepads .menu-overlay {
+        position: fixed !important;
+        inset: 70px 0 0 !important;
+        z-index: 9998 !important;
+    }
+
+    .pagina-mousepads.mp-menu-visible {
+        overflow: hidden !important;
+    }
+}
+
+/* La X queda por encima de la imagen y recibe siempre el clic. */
+.pagina-mousepads .mp-lightbox .mp-lightbox-close {
+    position: absolute !important;
+    z-index: 100 !important;
+    top: 10px !important;
+    right: 10px !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border: 1px solid var(--mp-gold) !important;
+    border-radius: 50% !important;
+    background: #18191d !important;
+    color: var(--mp-gold-light) !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+.pagina-mousepads .mp-lightbox .mp-lightbox-close i {
+    pointer-events: none !important;
+}
+
+.pagina-mousepads .mp-lightbox .mp-lightbox-close:hover {
+    background: var(--mp-gold) !important;
+    color: #111214 !important;
+}
+
+/* ============================================================
+   AJUSTE FINAL VALIDADO · MENÚ MÓVIL Y CIERRE DEL LIGHTBOX
+   ============================================================ */
+
+@media (max-width: 760px) {
+    body.pagina-mousepads.mp-menu-visible {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
+    body.pagina-mousepads.mp-menu-visible .mp-header {
+        position: relative !important;
+        z-index: 10000 !important;
+    }
+
+    body.pagina-mousepads.mp-menu-visible .mp-header nav.mp-nav#menuPrincipal {
+        position: fixed !important;
+        inset: 70px 0 0 auto !important;
+        width: min(86vw, 360px) !important;
+        height: calc(100dvh - 70px) !important;
+        max-height: calc(100dvh - 70px) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+        transform: translate3d(0, 0, 0) !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        z-index: 10003 !important;
+    }
+
+    body.pagina-mousepads.mp-menu-visible .menu-overlay {
+        position: fixed !important;
+        inset: 70px 0 0 !important;
+        z-index: 9998 !important;
+        pointer-events: auto !important;
+    }
+}
+
+/* Asegura que el botón de cierre quede por encima de cualquier contenido. */
+.pagina-mousepads dialog.mp-lightbox .mp-lightbox-close {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 2147483000 !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--mp-gold) !important;
+    border-radius: 50% !important;
+    background: #18191d !important;
+    color: var(--mp-gold-light) !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.pagina-mousepads dialog.mp-lightbox .mp-lightbox-close:hover {
+    background: var(--mp-gold) !important;
+    color: #111214 !important;
+}
+
+.pagina-mousepads dialog.mp-lightbox .mp-lightbox-close i {
+    pointer-events: none !important;
+}
+
+
+/* ============================================================
+   FIX DEFINITIVO · MENÚ MÓVIL Y PORTADA A ANCHO COMPLETO
+   Este bloque sustituye el comportamiento conflictivo anterior.
+   ============================================================ */
+
+/* La portada no debe reservar una columna vacía ni limitar el ancho. */
+.pagina-mousepads .mp-hero {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #08090b;
+}
+
+.pagina-mousepads .mp-hero-media {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.pagina-mousepads .mp-hero-media img {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* En este HTML la portada solo contiene la imagen; ocultamos columnas vacías. */
+.pagina-mousepads .mp-hero-copy { display: none !important; }
+
+@media (max-width: 760px) {
+    /* Evita que backdrop-filter convierta el header en contenedor de referencia
+       para los elementos position:fixed del menú. */
+    .pagina-mousepads .mp-header,
+    .pagina-mousepads .mp-header .navegacion,
+    .pagina-mousepads .mp-header .contenedor-navegacion {
+        transform: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        perspective: none !important;
+    }
+
+    .pagina-mousepads .mp-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 20000 !important;
+        isolation: auto !important;
+    }
+
+    .pagina-mousepads .mp-header .navegacion {
+        position: relative !important;
+        z-index: 1 !important;
+        background: rgba(8,9,11,.98) !important;
+    }
+
+    /* El panel queda anclado al viewport, no al body desplazado. */
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal {
+        display: block !important;
+        position: fixed !important;
+        top: 70px !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: min(86vw, 360px) !important;
+        height: calc(100vh - 70px) !important;
+        height: calc(100dvh - 70px) !important;
+        max-height: calc(100vh - 70px) !important;
+        max-height: calc(100dvh - 70px) !important;
+        margin: 0 !important;
+        padding: 22px 20px 32px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+        background: #111214 !important;
+        border-left: 1px solid rgba(217,180,93,.4) !important;
+        box-shadow: -18px 0 45px rgba(0,0,0,.4) !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        transform: translate3d(105%,0,0) !important;
+        transition: transform .28s ease, opacity .2s ease, visibility .28s ease !important;
+        pointer-events: none !important;
+        z-index: 20002 !important;
+        will-change: transform;
+    }
+
+    .pagina-mousepads .mp-header.menu-open nav.mp-nav#menuPrincipal {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: translate3d(0,0,0) !important;
+        pointer-events: auto !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal > ul.menu-principal {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 5px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 0 20px !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal > ul.menu-principal > li {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal .enlace-menu,
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal .enlace-menu-desplegable {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        min-height: 50px !important;
+        padding: 13px 10px !important;
+        color: #f3ede4 !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(217,180,93,.2) !important;
+        text-align: left !important;
+        text-decoration: none !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal .submenu {
+        display: none !important;
+        position: static !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 4px 0 8px !important;
+        padding: 6px 10px !important;
+        background: #1a1b1f !important;
+        border: 0 !important;
+        border-radius: 9px !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal .menu-con-desplegable.submenu-open .submenu {
+        display: block !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal .submenu a {
+        display: block !important;
+        width: 100% !important;
+        padding: 12px 10px !important;
+        color: #c9c0b6 !important;
+        text-decoration: none !important;
+    }
+
+    .pagina-mousepads .mp-header .boton-menu-mobile {
+        position: relative !important;
+        z-index: 20003 !important;
+        display: flex !important;
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        pointer-events: auto !important;
+    }
+
+    /* La capa oscura está debajo del panel y del botón hamburguesa. */
+    .pagina-mousepads .menu-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 70px 0 0 !important;
+        z-index: 19999 !important;
+        background: rgba(0,0,0,.68) !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity .25s ease, visibility .25s ease !important;
+    }
+
+    .pagina-mousepads .menu-overlay.active {
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    /* Bloqueo de scroll sin position:fixed en body: evita sacar el header
+       del viewport y no altera el sistema de coordenadas del menú. */
+    html.mp-menu-lock,
+    body.pagina-mousepads.mp-menu-visible {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+    }
+
+    body.pagina-mousepads.mp-menu-visible {
+        touch-action: pan-y;
+    }
+}
+
+@media (min-width: 761px) {
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal {
+        position: static !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+    }
+}
