@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeMenu() {
         setMenuState(false);
+        closeDropdown(true);
     }
 
     /* Estado inicial */
@@ -128,30 +129,96 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* Desplegable Productos */
+    /* ======================================================
+       DESPLEGABLE PRODUCTOS
+       - Se abre/cierra al pulsar el botón.
+       - Se cierra al pulsar fuera del desplegable.
+       - En escritorio se cierra al sacar el puntero.
+       - Escape también cierra el submenú.
+    ====================================================== */
+
+    function closeDropdown(removeFocus = false) {
+        if (!dropdown || !dropdownButton) return;
+
+        dropdown.classList.remove("submenu-open");
+        dropdownButton.setAttribute("aria-expanded", "false");
+
+        /*
+         * :focus-within en el CSS también puede mantener visible
+         * el submenú. Quitamos el foco al cerrar por salida del
+         * puntero o por clic externo para evitar que se reactive.
+         */
+        if (
+            removeFocus &&
+            dropdown.contains(document.activeElement) &&
+            typeof dropdownButton.blur === "function"
+        ) {
+            dropdownButton.blur();
+        }
+    }
+
+    function openDropdown() {
+        if (!dropdown || !dropdownButton) return;
+
+        dropdown.classList.add("submenu-open");
+        dropdownButton.setAttribute("aria-expanded", "true");
+    }
 
     dropdownButton?.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();
 
-        const expanded =
+        const isOpen =
             dropdownButton.getAttribute("aria-expanded") === "true";
 
-        dropdownButton.setAttribute(
-            "aria-expanded",
-            String(!expanded)
-        );
+        if (isOpen) {
+            closeDropdown();
+        } else {
+            openDropdown();
+        }
+    });
 
-        dropdown?.classList.toggle(
-            "submenu-open",
-            !expanded
-        );
+    /*
+     * Clic/tap fuera del submenú:
+     * lo cierra sin cerrar el panel principal de navegación.
+     */
+    document.addEventListener("pointerdown", event => {
+        if (!dropdown?.classList.contains("submenu-open")) return;
+
+        if (!dropdown.contains(event.target)) {
+            closeDropdown(true);
+        }
+    });
+
+    /*
+     * Escritorio: cerrar al abandonar con el puntero el área
+     * completa del elemento, incluyendo su submenú.
+     */
+    dropdown?.addEventListener("pointerleave", () => {
+        if (!mobileQuery.matches) {
+            closeDropdown(true);
+        }
+    });
+
+    /*
+     * Cerrar si el foco de teclado sale del desplegable.
+     */
+    dropdown?.addEventListener("focusout", event => {
+        if (!dropdown.contains(event.relatedTarget)) {
+            closeDropdown();
+        }
     });
 
     /* Cerrar con Escape */
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && menuOpen) {
+        if (event.key !== "Escape") return;
+
+        if (dropdown?.classList.contains("submenu-open")) {
+            closeDropdown(true);
+        }
+
+        if (menuOpen) {
             closeMenu();
         }
     });

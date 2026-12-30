@@ -1,3 +1,4 @@
+
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1066,6 +1067,99 @@ document.addEventListener("DOMContentLoaded", () => {
 
         showFeaturedImage(0);
     }
+
+    /* =========================================================
+       GALERÍAS INDEPENDIENTES — COMPARACIÓN DE CUADROS VS
+       SUBLIMARTS
+       ========================================================= */
+
+    const comparisonGalleries = $$("[data-comparacion-gallery]");
+
+    comparisonGalleries.forEach((gallery) => {
+        const images = $$(".comparacion-imagen", gallery);
+
+        const prev = $(
+            ".comparacion-flecha-prev",
+            gallery
+        );
+
+        const next = $(
+            ".comparacion-flecha-next",
+            gallery
+        );
+
+        const indicator = $(
+            ".comparacion-indicador",
+            gallery
+        );
+
+        if (!images.length) return;
+
+        // Cada galería conserva su propio índice.
+        let currentIndex = images.findIndex(
+            (image) => !image.hidden
+        );
+
+        if (currentIndex < 0) {
+            currentIndex = 0;
+        }
+
+        const showComparisonImage = (index) => {
+            currentIndex =
+                (index + images.length) % images.length;
+
+            images.forEach((image, i) => {
+                const active = i === currentIndex;
+
+                image.hidden = !active;
+
+                image.classList.toggle(
+                    "activo",
+                    active
+                );
+
+                image.setAttribute(
+                    "aria-hidden",
+                    String(!active)
+                );
+            });
+
+            // Actualizar indicador de posición.
+            if (indicator) {
+                indicator.textContent =
+                    `${currentIndex + 1} / ${images.length}`;
+            }
+
+            // Ocultar flechas si solo existe una fotografía.
+            const multipleImages = images.length > 1;
+
+            [prev, next].forEach((button) => {
+                if (!button) return;
+
+                button.hidden = !multipleImages;
+                button.disabled = !multipleImages;
+            });
+        };
+
+        // Fotografía anterior.
+        prev?.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            showComparisonImage(currentIndex - 1);
+        });
+
+        // Fotografía siguiente.
+        next?.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            showComparisonImage(currentIndex + 1);
+        });
+
+        // Inicializar cada galería de manera independiente.
+        showComparisonImage(currentIndex);
+    });
 
     /* =========================================================
        ESTADO INICIAL

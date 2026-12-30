@@ -1054,10 +1054,35 @@ body.pagina-mousepads {
     .mp-service-item:nth-child(2) { border-right: 0; }
     .mp-service-item:nth-child(-n+2) { border-bottom: 1px solid rgba(217,180,93,.25); }
 
-    .mp-cta { grid-template-columns: 1fr; }
-    .mp-cta-image { display: none; }
-    .mp-cta-content { padding: 45px 7%; }
-    .mp-cta h2 { font-size: 2.2rem; }
+    /* Tu idea, tu estilo: conserva la composición de escritorio en móvil. */
+    .mp-cta {
+        grid-template-columns: minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr);
+        min-height: 0;
+    }
+
+    .mp-cta-image {
+        display: block;
+        min-width: 0;
+        min-height: 150px;
+        height: 100%;
+    }
+
+    .mp-cta-image img {
+        width: 100%;
+        height: 100%;
+        min-height: 150px;
+        object-fit: contain;
+    }
+
+    .mp-cta-content { padding: 24px 5px; }
+    .mp-cta h2 { font-size: clamp(1rem,4.2vw,2.2rem); }
+    .mp-cta-content > p { font-size: clamp(.68rem,2.2vw,.9rem); }
+    .mp-cta-button {
+        min-width: 0;
+        max-width: 100%;
+        padding: 10px 12px;
+        font-size: clamp(.65rem,2.2vw,.85rem);
+    }
 
     .mp-floating-whatsapp {
         right: 15px;
@@ -2175,5 +2200,78 @@ body.pagina-mousepads main#contenido-principal {
         opacity: 1 !important;
         transform: none !important;
         pointer-events: auto !important;
+    }
+}
+
+
+/* ============================================================
+   AJUSTES FINALES · CTA Y SUBMENÚ MÓVIL
+   ============================================================ */
+
+@media (max-width: 760px) {
+    /* Mantiene las tres columnas y las dos imágenes laterales en móvil. */
+    .pagina-mousepads .mp-cta {
+        display: grid !important;
+        grid-template-columns: minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr) !important;
+        align-items: center !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .pagina-mousepads .mp-cta-image {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 150px !important;
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .pagina-mousepads .mp-cta-image img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 150px !important;
+        object-fit: contain !important;
+        opacity: .95 !important;
+    }
+
+    .pagina-mousepads .mp-cta-content {
+        min-width: 0 !important;
+        padding: 24px 5px !important;
+        text-align: center !important;
+    }
+
+    .pagina-mousepads .mp-cta h2 {
+        font-size: clamp(1rem,4.2vw,2.2rem) !important;
+        line-height: 1.1 !important;
+        overflow-wrap: break-word;
+    }
+
+    .pagina-mousepads .mp-cta-content > p {
+        font-size: clamp(.68rem,2.2vw,.9rem) !important;
+        line-height: 1.5 !important;
+    }
+
+    .pagina-mousepads .mp-cta-button {
+        display: inline-flex !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 10px 12px !important;
+        font-size: clamp(.65rem,2.2vw,.85rem) !important;
+    }
+
+    /* En móvil no se abre por hover/focus: solo mediante la clase del JS. */
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal
+    .menu-con-desplegable:hover > .submenu,
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal
+    .menu-con-desplegable:focus-within > .submenu {
+        display: none !important;
+    }
+
+    .pagina-mousepads .mp-header nav.mp-nav#menuPrincipal
+    .menu-con-desplegable.submenu-open > .submenu {
+        display: block !important;
     }
 }
